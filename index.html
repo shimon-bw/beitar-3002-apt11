@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דירה 11 · בניין 2 · ביתר עילית 3002 — מודל תלת־ממד</title>
+<meta name="claude:search" content="An interactive 3D walkthrough of a five-room apartment in Beitar Illit, built to scale from the architect's 1:50 plan. Buttons switch between a top-down plan view, fixed interior camera views of the living room, seating corner and kitchen, a first-person walk mode and a 30-second guided tour of every room. The apartment is furnished in a contemporary style with a sage-green kitchen, off-white porcelain floors, black-framed windows with roller shutters and a built-in bookcase. Also known as a virtual apartment tour or real-estate 3D model.">
+<style>
+  :root{
+    --ink:#1c1b19; --muted:#6d6a64; --line:#d8d3ca; --panel:rgba(255,255,255,.92);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden;background:#e8e4dc}
+  body{font-family:"Segoe UI","Assistant","Arial Hebrew",system-ui,sans-serif;color:var(--ink)}
+  canvas{display:block}
+
+  #hud{
+    position:fixed; inset-inline-start:14px; top:14px; z-index:10;
+    background:var(--panel); backdrop-filter:blur(8px);
+    border:1px solid var(--line); border-radius:12px;
+    padding:12px 14px; max-width:300px;
+    box-shadow:0 6px 24px rgba(0,0,0,.10);
+  }
+  #hud h1{margin:0 0 2px; font-size:15px; font-weight:700; letter-spacing:-.01em}
+  #hud .sub{font-size:11.5px; color:var(--muted); margin-bottom:9px}
+  #hud table{width:100%; border-collapse:collapse; font-size:11.5px}
+  #hud td{padding:2px 0}
+  #hud td:last-child{text-align:start; color:var(--muted); font-variant-numeric:tabular-nums}
+  #hud .note{margin-top:9px; font-size:10.5px; line-height:1.45; color:var(--muted);
+             border-top:1px solid var(--line); padding-top:8px}
+
+  #tools{
+    position:fixed; inset-inline-start:14px; bottom:14px; z-index:10;
+    display:flex; flex-wrap:wrap; gap:6px; max-width:300px;
+  }
+  #tools select{
+    font:inherit; font-size:11.5px; padding:6px 9px; cursor:pointer;
+    background:var(--panel); border:1px solid var(--line); border-radius:999px;
+    color:var(--ink); max-width:150px;
+  }
+  button{
+    font:inherit; font-size:11.5px; padding:6px 11px; cursor:pointer;
+    background:var(--panel); border:1px solid var(--line); border-radius:999px;
+    color:var(--ink); transition:.15s;
+  }
+  button:hover{background:#fff; border-color:#b9b2a6}
+  button.on{background:#2f2c27; color:#fff; border-color:#2f2c27}
+
+  #help{
+    position:fixed; inset-inline-end:14px; bottom:14px; z-index:10;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:9px 12px; font-size:11px; color:var(--muted); line-height:1.6;
+  }
+  #help b{color:var(--ink); font-weight:600}
+
+  #roomTag{
+    position:fixed; inset-inline:0; bottom:66px; z-index:11; text-align:center;
+    pointer-events:none; opacity:0; transition:opacity .45s;
+  }
+  #roomTag span{
+    display:inline-block; background:rgba(28,27,25,.72); color:#fff;
+    backdrop-filter:blur(6px); border-radius:999px;
+    padding:7px 20px; font-size:14px; font-weight:600; letter-spacing:.01em;
+  }
+  #shotBox{
+    position:fixed; inset:0; z-index:40; display:none;
+    align-items:center; justify-content:center; background:rgba(28,27,25,.78);
+  }
+  #shotBox>div{
+    background:#fff; border-radius:14px; padding:14px; max-width:min(92vw,980px);
+    display:flex; flex-direction:column; gap:10px; box-shadow:0 18px 50px rgba(0,0,0,.35);
+  }
+  #shotBox img{width:100%; height:auto; border-radius:8px; display:block}
+  #shotBox p{margin:0; font-size:13px; color:var(--muted); line-height:1.5}
+  #shotBox span{display:flex; gap:8px}
+  #shotBox a, #shotBox button{
+    font:inherit; font-size:13px; padding:7px 16px; border-radius:8px; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--ink); text-decoration:none;
+  }
+  #shotBox a{background:var(--ink); color:#fff; border-color:var(--ink)}
+  #walkHelp{
+    position:fixed; inset-inline:0; bottom:14px; z-index:11; text-align:center;
+    display:none; pointer-events:none;
+  }
+  #walkHelp span{
+    display:inline-block; background:var(--panel); border:1px solid var(--line);
+    border-radius:999px; padding:7px 16px; font-size:11px; color:var(--muted);
+  }
+  #walkHelp b{color:var(--ink); font-weight:600}
+
+  #loading{
+    position:fixed; inset:0; z-index:50; display:grid; place-items:center;
+    background:#e8e4dc; font-size:13px; color:var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div id="loading">טוען את המודל…</div>
+<script>
+  // אם ספריית three.js לא נטענה מה-CDN (אין אינטרנט / חסימת רשת) – להסביר במקום מסך ריק
+  setTimeout(function(){
+    var l = document.getElementById('loading');
+    if(l && !document.querySelector('canvas')){
+      l.style.padding = '0 24px';
+      l.style.textAlign = 'center';
+      l.innerHTML = '<div style="max-width:420px;line-height:1.7">' +
+        '<b style="display:block;font-size:15px;color:#1c1b19;margin-bottom:6px">' +
+        'לא הצלחתי לטעון את three.js</b>' +
+        'הקובץ מושך את הספרייה מ‑cdn.jsdelivr.net, ולכן צריך חיבור לאינטרנט בפתיחה הראשונה. ' +
+        'בדוק את החיבור ורענן את הדף (F5).</div>';
+    }
+  }, 9000);
+</script>
+
+<div id="hud">
+  <h1>דירה 11 · בניין 2</h1>
+  <div class="sub">ביתר עילית, מגרש 3002 · קומה ‎-1 · טיפוס I</div>
+  <table>
+    <tr><td>שטח דירה (ברוטו)</td><td>125.36 מ״ר</td></tr>
+    <tr><td>מספר חדרים</td><td>5</td></tr>
+    <tr><td>מרפסת 1</td><td>37.04 מ״ר</td></tr>
+    <tr><td>מרפסת 2</td><td>10.74 מ״ר</td></tr>
+    <tr><td>מחסן דירתי</td><td>9.43 מ״ר</td></tr>
+    <tr><td>גובה קירות במודל</td><td>2.70 מ׳</td></tr>
+  </table>
+  <div class="note">
+    כל המידות נשלפו מהגאומטריה הווקטורית של התשריט (קנ״מ 1:50) ומדויקות לס״מ.
+    גובה הדירה בפועל 2.80 מ׳; המודל בנוי ב‑2.70 מ׳ לפי הבקשה.
+  </div>
+</div>
+
+<div id="tools">
+  <button id="bLabels" class="on">שמות חדרים</button>
+  <button id="bLow">קירות נמוכים</button>
+  <button id="bFurn" class="on">ריהוט</button>
+  <button id="bShut">תריסים</button>
+  <button id="bTop">מבט על</button>
+  <button id="bSalon">סלון</button>
+  <button id="bSit">פינת ישיבה</button>
+  <button id="bKit">מטבח</button>
+  <select id="bRooms" title="מעבר לחדר"><option value="">חדר…</option></select>
+  <button id="bFlip" title="מהדלת פנימה / מהחדר אל הדלת">⇄ כיוון</button>
+  <button id="bWalk">הליכה</button>
+  <button id="bTour">סיור</button>
+  <button id="bNight">ערב</button>
+  <button id="bReset">איפוס מבט</button>
+  <button id="bInfo" class="on">פרטים</button>
+  <button id="bShot">תמונה</button>
+</div>
+
+<div id="roomTag"><span></span></div>
+<div id="shotBox"><div>
+  <img alt="הדמיה">
+  <p>תמונה ב‑2560×1440. אם ההורדה נחסמת — לחיצה ימנית על התמונה ← <b>שמירת תמונה בשם</b>.</p>
+  <span><a download>הורדה</a><button type="button">סגירה</button></span>
+</div></div>
+<div id="walkHelp"><span><b>לחיצה על חץ ברצפה</b> — מעבר לחלל · <b>גרירה</b> — הסתכלות · <b>גלגלת</b> — זום · <b>↑ ↓</b> — מעבר · <b>← →</b> — סיבוב · <b>Esc</b> — יציאה</span></div>
+
+<div id="help">
+  <b>גרירה שמאלית</b> — סיבוב · <b>גלגלת</b> — זום · <b>גרירה ימנית</b> — הזזה
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+/* =========================================================================
+   כל הקואורדינטות בסנטימטרים, במערכת של התשריט:
+   x גדל ימינה, y גדל כלפי מטה (כמו בדף). מקור (0,0) = פינה שמאלית-עליונה
+   של המעטפת המצוירת. מידות המעטפת: 1304 × 1658 ס"מ.
+   ========================================================================= */
+
+const H_WALL = 270;   // גובה קירות (לפי הבקשה)
+const H_PAR  = 110;   // גובה מעקה מרפסת
+const T_DOOR = 210;   // משקוף דלת
+const W_SILL = 90, W_HEAD = 220;   // אדן וראש חלון רגיל
+
+// ---- קירות ---------------------------------------------------------------
+// r = [x0,y0,x1,y1]  ·  t = ext/int/par  ·  o = פתחים לאורך הציר הארוך
+const WALLS = [
+  // ---------- מעטפת ----------
+  {r:[4,0,16,299],       t:'ext'},                                   // ממ"ד – מערב
+  {r:[16,0,377,20],      t:'ext'},                                   // ממ"ד – צפון
+  {r:[377,0,397,334],    t:'ext', o:[{a:213,b:296,bot:0,top:T_DOOR,k:'door'}]},  // דלת ממ"ד
+  {r:[397,0,912,18],     t:'ext'},                                   // דופן עליונה (רחצה + מחסן)
+  {r:[912,0,939,507],    t:'ext'},                                   // מחסן – מזרח
+  {r:[4,299,210,341],    t:'ext', o:[{a:49,b:149,bot:100,top:200,k:'win',out:'+'}]},  // חלון ממ"ד
+  {r:[210,299,377,334],  t:'ext'},
+  {r:[189,334,222,1160], t:'ext', o:[                                // דופן מערבית
+      {a:403,b:493,bot:0,top:230,k:'vit',out:'-'},                   // ויטרינה ← מרפסת 2 (ח.שינה 2)
+      {a:664,b:750,bot:W_SILL,top:W_HEAD,k:'win',out:'-'}            // חלון מ.שרות
+  ]},
+  {r:[939,480,1233,500], t:'ext'},                                   // סלון – צפון
+  {r:[1154,500,1179,690],t:'ext', o:[{a:515,b:616,bot:0,top:T_DOOR,k:'door'}]},  // דלת כניסה
+  {r:[1179,670,1304,690],t:'ext'},
+  {r:[1292,690,1304,1127],t:'ext'},                                  // סלון – מזרח
+  {r:[222,1127,420,1160],t:'ext', o:[{a:246,b:366,bot:W_SILL,top:W_HEAD,k:'win',out:'+'}]}, // חלון ח.שינה 3
+  {r:[990,1127,1292,1160],t:'ext',o:[{a:1045,b:1266,bot:0,top:230,k:'vit',out:'+'}]}, // ויטרינה ← מרפסת 1
+  {r:[387,1144,420,1500],t:'ext'},                                   // ח.שינה 4 – מערב
+  {r:[990,1160,1023,1500],t:'ext'},                                  // מטבח – מזרח
+  {r:[420,1467,1023,1500],t:'ext', o:[                               // דופן דרומית
+      {a:435,b:554,bot:W_SILL,top:W_HEAD,k:'win',out:'+'},           // חלון ח.שינה 4
+      {a:802,b:922,bot:W_SILL,top:W_HEAD,k:'win',out:'+'}            // חלון מטבח
+  ]},
+
+  // ---------- מחיצות פנים ----------
+  {r:[577,18,587,184],   t:'int'},                                   // ח.רחצה צפונית – מזרח
+  {r:[397,184,705,194],  t:'int', o:[{a:494,b:568,bot:0,top:T_DOOR,k:'door'}]},  // דלת ח.רחצה צפונית
+  {r:[705,184,714,502],  t:'int', o:[{a:228,b:304,bot:0,top:T_DOOR,k:'door'}]},  // דלת מחסן
+  {r:[577,194,587,1127], t:'int', o:[                                // קיר המסדרון
+      {a:221,b:297,bot:0,top:T_DOOR,k:'door'},                       // מסדרון ← מבואת הממ"ד
+      {a:341,b:421,bot:0,top:T_DOOR,k:'door'},                       // ח.שינה 2
+      {a:678,b:772,bot:0,top:T_DOOR,k:'door'},                       // ח.רחצה ראשית
+      {a:866,b:942,bot:0,top:T_DOOR,k:'door'}                        // ח.שינה 3
+  ]},
+  {r:[397,324,577,334],  t:'int'},                                   // ח.שינה 2 – צפון
+  {r:[714,324,912,334],  t:'int'},                                   // שירותים – צפון
+  {r:[812,334,822,497],  t:'int', o:[{a:412,b:490,bot:0,top:T_DOOR,k:'door'}]},  // דלת אסלה
+  {r:[812,497,912,507],  t:'int'},                                   // אסלה – דרום
+  {r:[919,500,1159,507], t:'int'},                                   // סלון – צפון
+  {r:[222,609,577,619],  t:'int'},                                   // ח.שינה 2 – דרום
+  {r:[703,609,713,1467], t:'int'},                                   // מסדרון – מזרח
+  {r:[402,619,412,847],  t:'int', o:[{a:689,b:759,bot:0,top:T_DOOR,k:'door'}]},  // מ.שרות ← ח.רחצה
+  {r:[222,847,577,857],  t:'int'},                                   // ח.רחצה/מ.שרות – דרום
+  {r:[713,1012,783,1022],t:'int'},                                   // קטע קיר מטבח
+  {r:[420,1127,703,1137],t:'int', o:[{a:620,b:697,bot:0,top:T_DOOR,k:'door'}]},  // דלת ח.שינה 4
+
+  // ---------- מעקות מרפסות ----------
+  {r:[0,341,19,1015],    t:'par'},
+  {r:[0,1005,189,1015],  t:'par'},
+  {r:[206,1160,216,1658],t:'par'},
+  {r:[216,1648,1292,1658],t:'par'},
+  {r:[1292,1127,1304,1658],t:'par'}
+];
+
+// ---- רצפות ---------------------------------------------------------------
+const SLAB_APT = [
+  [4,0,939,341], [189,341,939,507], [939,480,1233,507],
+  [189,507,1179,690], [189,690,1304,1160], [387,1160,1023,1500]
+];
+const SLAB_BAL = [
+  [0,341,189,1015],        // מרפסת 2
+  [216,1160,387,1658],     // מרפסת 1 – זרוע מערבית (סוכה)
+  [1023,1160,1292,1658],   // מרפסת 1 – זרוע מזרחית
+  [387,1500,1023,1658]     // מרפסת 1 – רצועה דרומית
+];
+
+// ---- חדרים: ריצוף צבעוני + תווית ----------------------------------------
+const C = {
+  bed:  0xe8dcc8, wet: 0xcfdce0, live: 0xe6d6bd,
+  hall: 0xdedad2, store:0xd2cec6, bal: 0xcfcbc2
+};
+const ROOMS = [
+  {n:'ח. שינה / ממ״ד', d:'356×274', c:C.bed,  p:[[16,20,377,299]]},
+  {n:'ח. רחצה',        d:'176×161', c:C.wet,  p:[[397,18,577,184]]},
+  {n:'מחסן דירתי (9)', d:'327×301', c:C.store,p:[[587,18,714,194],[714,18,912,324]]},
+  {n:'מבואה',          d:'',        c:C.hall, p:[[397,194,705,324]]},
+  {n:'ח. שינה',        d:'350×270', c:C.bed,  p:[[222,334,577,609]]},
+  {n:'מסדרון',         d:'',        c:C.hall, p:[[587,334,703,1127]]},
+  {n:'שירותים',        d:'87×158',  c:C.wet,  p:[[714,334,812,501],[822,334,912,497]]},
+  {n:'מ. שרות',        d:'175×224', c:C.wet,  p:[[222,619,402,847]]},
+  {n:'ח. רחצה',        d:'160×224', c:C.wet,  p:[[412,619,577,847]]},
+  {n:'ח. שינה',        d:'350×265', c:C.bed,  p:[[222,857,577,1127]]},
+  {n:'ח. שינה',        d:'279×325', c:C.bed,  p:[[420,1137,703,1467]]},
+  {n:'מטבח',           d:'271×450', c:C.live, p:[[713,1022,990,1467]]},
+  {n:'סלון',           d:'436/576 × 500/427', c:C.live,
+                        p:[[713,507,1154,690],[713,690,990,1022],[990,690,1292,1127]]},
+  {n:'מרפסת 1',        d:'37.04 מ״ר', c:C.bal,
+                        p:[[216,1160,387,1658],[1023,1160,1292,1658],[387,1500,1023,1658]]},
+  {n:'מרפסת 2',        d:'10.74 מ״ר', c:C.bal, p:[[0,341,189,1015]]}
+];
+// מיקום ידני לתוויות שהמרכז הגיאומטרי שלהן לא נוח
+const LABEL_AT = {
+  'מחסן דירתי (9)':[813,170], 'שירותים':[790,415], 'סלון':[1010,840],
+  'מרפסת 1':[1160,1400], 'מרפסת 2':[95,640], 'מסדרון':[645,760], 'מבואה':[551,259]
+};
+
+/* ====================== בניית הסצנה ====================== */
+
+const EXT_X = 1304, EXT_Y = 1658;
+const CX = EXT_X/2, CY = EXT_Y/2;
+const S = 0.01;                                  // ס"מ → מטר
+const px = x => (x - CX) * S;                    // ציר x בעולם
+const pz = y => (y - CY) * S;                    // ציר z בעולם
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe8e4dc);
+scene.fog = new THREE.Fog(0xe8e4dc, 28, 72);
+
+const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));   // מרוסן ללפטופים
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+document.body.appendChild(renderer.domElement);
+const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+/* ====================== טקסטורות פרוצדורליות (בקוד, בלי קבצי תמונה) ====================== */
+function mkTex(size, draw){
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = size;
+  draw(cv.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = ANISO;
+  return t;
+}
+// אריח גרניט פורצלן 60×60, לבן מלוכלך עם גידי שיש — לוח של 2.4 מטר
+const TEX_PORC = mkTex(1024, (c, N) => {
+  c.fillStyle = '#efebe2'; c.fillRect(0,0,N,N);
+  for(let i=0;i<4200;i++){                       // ענן רך
+    c.globalAlpha = 0.022;
+    c.fillStyle = Math.random()<0.5 ? '#ffffff' : '#ddd6c9';
+    c.beginPath(); c.arc(Math.random()*N, Math.random()*N, 8+Math.random()*40, 0, 6.3); c.fill();
+  }
+  c.globalAlpha = 1; c.lineCap = 'round'; c.lineJoin = 'round';
+  for(let v=0; v<34; v++){                       // גידי שיש עדינים
+    let x = Math.random()*N, y = -30;
+    const drift = (Math.random()-0.5)*2.0;
+    c.beginPath(); c.moveTo(x,y);
+    for(let k=0;k<26;k++){ x += drift*16 + (Math.random()-0.5)*30; y += N/24; c.lineTo(x,y); }
+    c.strokeStyle = 'rgba(169,161,147,' + (0.07 + Math.random()*0.15) + ')';
+    c.lineWidth = 0.5 + Math.random()*2.4;
+    c.stroke();
+    if(Math.random() < 0.45){                    // לוויין בהיר
+      c.strokeStyle = 'rgba(255,255,255,0.30)'; c.lineWidth = 0.7; c.stroke();
+    }
+  }
+  for(let i=0;i<22000;i++){                      // גרגיריות
+    c.fillStyle = Math.random()<0.5 ? 'rgba(255,255,255,.22)' : 'rgba(150,143,130,.13)';
+    c.fillRect(Math.random()*N, Math.random()*N, 1, 1);
+  }
+  const g = N/4;                                 // פוגה כל 60 ס"מ
+  for(let i=0;i<4;i++){
+    const p = Math.round(i*g) + 0.5;
+    c.strokeStyle = 'rgba(158,151,138,.50)'; c.lineWidth = 2.2;
+    c.beginPath(); c.moveTo(p,0); c.lineTo(p,N); c.moveTo(0,p); c.lineTo(N,p); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(p+2,0); c.lineTo(p+2,N); c.moveTo(0,p+2); c.lineTo(N,p+2); c.stroke();
+  }
+});
+// אריחים דמוי פרקט אלון בהיר — לוח של 2.4 מטר
+const TEX_OAK = mkTex(1024, (c, N) => {
+  const PW = N/12;                               // רוחב לוח 20 ס"מ
+  c.fillStyle = '#c9ab82'; c.fillRect(0,0,N,N);
+  for(let r=0; r<12; r++){
+    const y0 = r*PW, off = (r%2) * N/3;
+    for(let k=-1;k<4;k++){
+      const x0 = off + k*N/3, w = N/3;
+      const base = 196 + Math.floor(Math.random()*26);
+      c.fillStyle = 'rgb(' + base + ',' + (base-32) + ',' + (base-72) + ')';
+      c.fillRect(x0, y0, w-2, PW-2);
+      for(let gln=0; gln<16; gln++){            // גידי עץ
+        const yy = y0 + 3 + Math.random()*(PW-6);
+        c.strokeStyle = 'rgba(126,94,58,' + (0.05+Math.random()*0.13) + ')';
+        c.lineWidth = 0.6 + Math.random()*1.5;
+        c.beginPath(); c.moveTo(x0, yy);
+        for(let t=0;t<7;t++) c.lineTo(x0 + w*(t+1)/7, yy + (Math.random()-0.5)*4);
+        c.stroke();
+      }
+      c.strokeStyle = 'rgba(120,92,58,.40)'; c.lineWidth = 1.6;
+      c.strokeRect(x0+0.5, y0+0.5, w-2, PW-2);
+    }
+  }
+});
+// אריגת פשתן
+const TEX_LINEN = mkTex(256, (c, N) => {
+  c.fillStyle = '#ffffff'; c.fillRect(0,0,N,N);
+  for(let i=0;i<N;i+=3){
+    c.fillStyle = 'rgba(0,0,0,.055)'; c.fillRect(i,0,1.4,N);
+    c.fillStyle = 'rgba(0,0,0,.045)'; c.fillRect(0,i,N,1.4);
+    c.fillStyle = 'rgba(255,255,255,.5)'; c.fillRect(i+1.6,0,0.8,N);
+  }
+  for(let i=0;i<9000;i++){
+    c.fillStyle = Math.random()<0.5 ? 'rgba(255,255,255,.33)' : 'rgba(0,0,0,.05)';
+    c.fillRect(Math.random()*N, Math.random()*N, 1, 1);
+  }
+});
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 400);
+const HOME = new THREE.Vector3(7.5, 16.5, 15.5);
+camera.position.copy(HOME);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.maxPolarAngle = Math.PI/2 - 0.03;       // לא יורדים מתחת לרצפה
+controls.minDistance = 3;
+controls.maxDistance = 60;
+controls.target.set(0, 0, 0);
+
+// ---- תאורה ----
+const hemi = new THREE.HemisphereLight(0xe8f0fb, 0xbdb3a1, 1.9);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffe9cc, 2.6);     // שמש חמה
+sun.position.set(11, 15, 8);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.025;
+const d = 13;
+Object.assign(sun.shadow.camera, {left:-d, right:d, top:d, bottom:-d, near:1, far:60});
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xd7e4f5, 0.5);
+fill.position.set(-10, 9, -8);
+scene.add(fill);
+
+// אור יום חם שנכנס מכל פתח חיצוני (מיקום בקואורדינטות התכנית)
+const DAY_LIGHTS = [];
+const gDay = new THREE.Group(); scene.add(gDay);
+for(const [wx, wy, h, int, dist] of [
+      [ 98,  252, 150, 1.5, 7.5],   // חלון ממ"ד
+      [265,  708, 150, 1.1, 6.0],   // חלון מ. שרות
+      [307, 1082, 150, 1.5, 7.5],   // חלון ח. שינה 3
+      [497, 1422, 150, 1.5, 7.5],   // חלון ח. שינה 4
+      [863, 1422, 150, 1.5, 7.5],   // חלון המטבח
+      [268,  449, 170, 1.9, 9.0],   // יציאה למרפסת 2
+      [1155,1072, 185, 3.0,12.0]])  // יציאה למרפסת 1
+{
+  const L = new THREE.PointLight(0xffdfb2, int, dist, 1.7);
+  L.position.set((wx-CX)*S, h*S, (wy-CY)*S);
+  gDay.add(L); DAY_LIGHTS.push(L);
+}
+
+// גופי תאורה חמים למצב ערב — מוספים/מוסרים מהסצנה כדי לחסוך ביצועים
+const gLamps = new THREE.Group();
+
+// ---- חומרים ----
+const W_EXT = 0xf3efe8, W_INT = 0xf7f4ee;            // לבן רך
+const M = {
+  ext : new THREE.MeshLambertMaterial({color:W_EXT}),
+  int : new THREE.MeshLambertMaterial({color:W_INT}),
+  par : new THREE.MeshLambertMaterial({color:0xe9e3d8}),
+  slab: new THREE.MeshLambertMaterial({color:0xa7a096}),
+  glass:new THREE.MeshLambertMaterial({color:0xbcd9e6, transparent:true, opacity:0.22}),
+  jamb: new THREE.MeshLambertMaterial({color:0xb5a890}),
+  shut: new THREE.MeshLambertMaterial({color:0x0e1012}),                       // שחור גרניט מט
+  glaze:new THREE.MeshPhongMaterial({color:0x8fb3c6, transparent:true, opacity:0.30,
+                                     shininess:95, specular:0xaec6d3, depthWrite:false}),
+  porc: new THREE.MeshLambertMaterial({color:0xe6e1d6, map:TEX_PORC}),
+  oak : new THREE.MeshLambertMaterial({color:0xfdfbf7, map:TEX_OAK}),
+  linen:new THREE.MeshLambertMaterial({color:0xd8d1c3, map:TEX_LINEN})
+};
+
+const gWalls  = new THREE.Group();
+const gLow    = new THREE.Group();   // גרסת קירות נמוכים
+const gLabels = new THREE.Group();
+scene.add(gWalls, gLow, gLabels);
+gLow.visible = false;
+
+// box לפי מלבן בתכנית + טווח גובה
+function box(group, x0,y0,x1,y1, b, t, mat, shadow=true){
+  const w = (x1-x0)*S, dpt = (y1-y0)*S, h = (t-b)*S;
+  if(w<=0 || dpt<=0 || h<=0) return;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, dpt), mat);
+  m.position.set(px((x0+x1)/2), (b+t)/2*S, pz((y0+y1)/2));
+  m.castShadow = shadow; m.receiveShadow = true;
+  group.add(m);
+  return m;
+}
+
+// ---- רצפות ----
+const gFloors = new THREE.Group(); scene.add(gFloors);
+const floors = [];
+for(const [x0,y0,x1,y1] of SLAB_APT) box(gFloors, x0,y0,x1,y1, -14, 1, M.slab, false);
+for(const [x0,y0,x1,y1] of SLAB_BAL) box(gFloors, x0,y0,x1,y1, -14, -3, M.slab, false);
+
+// ---- ריצוף: משטח דק עם UV בקואורדינטות עולם, כך שהפוגות רצופות בין החדרים ----
+const TILE_M = 2.4;                                   // הלוח מכסה 2.4 מטר
+function floorPlane(x0,y0,x1,y1, yy, mat){
+  const g = new THREE.PlaneGeometry((x1-x0)*S, (y1-y0)*S);
+  g.rotateX(-Math.PI/2);
+  g.translate(px((x0+x1)/2), yy*S, pz((y0+y1)/2));
+  const pos = g.attributes.position, uv = g.attributes.uv;
+  for(let i=0;i<pos.count;i++) uv.setXY(i, pos.getX(i)/TILE_M, pos.getZ(i)/TILE_M);
+  uv.needsUpdate = true;
+  const m = new THREE.Mesh(g, mat);
+  m.receiveShadow = true;
+  gFloors.add(m); floors.push(m); return m;
+}
+for(const r of ROOMS)
+  for(const [x0,y0,x1,y1] of r.p)
+    floorPlane(x0,y0,x1,y1, (r.c===C.bal ? -2.8 : 1.2), (r.c===C.bal ? M.oak : M.porc));
+
+// ---- קירות + פתחים ----
+const EXT = [];                       // פתחים חיצוניים, לנגרות ולתריסים
+function buildWalls(group, scale){
+  for(const w of WALLS){
+    const [x0,y0,x1,y1] = w.r;
+    const vert = (x1-x0) < (y1-y0);
+    const Hfull = (w.t==='par' ? H_PAR : H_WALL) * scale;
+    const a0 = vert ? y0 : x0, a1 = vert ? y1 : x1;
+    const mat = w.t==='par' ? M.par : (w.t==='ext' ? M.ext : M.int);
+    const ops = (w.o||[]).slice().sort((p,q)=>p.a-q.a);
+
+    const put = (pa,pb,b,t,mt) => {
+      const rx0 = vert ? x0 : pa, rx1 = vert ? x1 : pb;
+      const ry0 = vert ? pa : y0, ry1 = vert ? pb : y1;
+      box(group, rx0,ry0,rx1,ry1, b, t, mt);
+    };
+
+    let cur = a0;
+    for(const op of ops){
+      const ob = op.bot*scale, ot = Math.min(op.top*scale, Hfull);
+      if(op.a > cur) put(cur, op.a, 0, Hfull, mat);
+      if(ob > 0)     put(op.a, op.b, 0, ob, mat);              // אדן
+      if(ot < Hfull) put(op.a, op.b, ot, Hfull, mat);          // משקוף
+      // גרסת הקירות הנמוכים מקבלת זכוכית סכמטית; הגרסה המלאה מקבלת נגרות אמיתית
+      if(op.k === 'win'){
+        if(scale !== 1){
+          const rx0 = vert ? (x0+x1)/2-1.5 : op.a, rx1 = vert ? (x0+x1)/2+1.5 : op.b;
+          const ry0 = vert ? op.a : (y0+y1)/2-1.5, ry1 = vert ? op.b : (y0+y1)/2+1.5;
+          box(group, rx0,ry0,rx1,ry1, ob, ot, M.glass, false);
+        }
+      }else{
+        const rx0 = vert ? x0 : op.a, rx1 = vert ? x1 : op.b;
+        const ry0 = vert ? op.a : y0, ry1 = vert ? op.b : y1;
+        box(group, rx0,ry0,rx1,ry1, 0, 2.6, M.jamb, false);
+      }
+      if(scale === 1 && op.out) EXT.push({w, vert, op});
+      cur = op.b;
+    }
+    if(cur < a1) put(cur, a1, 0, Hfull, mat);
+  }
+}
+buildWalls(gWalls, 1);
+buildWalls(gLow, 0.42);
+
+/* ---------- חלונות, ויטרינות ותריסי גלילה שחור מט ---------- */
+const gGlaze  = new THREE.Group();   // מסגרות וזכוכית
+const gShutUp = new THREE.Group();   // ארגזי תריס ומסילות
+const gShut10 = new THREE.Group();   // תריס מורם — 10% גלוי
+const gShutDn = new THREE.Group();   // וילון התריס מושפל 90%
+scene.add(gGlaze, gShutUp, gShut10, gShutDn);
+gShutDn.visible = false;
+
+for(const e of EXT){
+  const [wx0,wy0,wx1,wy1] = e.w.r, vert = e.vert, op = e.op;
+  const t0  = vert ? wx0 : wy0, t1 = vert ? wx1 : wy1;   // עובי הקיר
+  const dir = op.out === '+' ? 1 : -1;
+  const of  = dir > 0 ? t1 : t0;                         // פני חוץ
+  const A = op.a, B = op.b, bot = op.bot, top = op.top, vit = (op.k === 'vit');
+
+  // p = לאורך הפתח · q = לרוחב עובי הקיר
+  const put = (g, p0,p1, q0,q1, b, t, mat) => {
+    const qa = Math.min(q0,q1), qb = Math.max(q0,q1);
+    return vert ? box(g, qa,p0, qb,p1, b,t, mat) : box(g, p0,qa, p1,qb, b,t, mat);
+  };
+
+  const F  = vit ? 7 : 6;                 // רוחב פרופיל
+  const gp = of - dir*9;                  // מישור הנגרות, 9 ס"מ פנימה מפני החוץ
+  const q0 = gp - 2.6, q1 = gp + 2.6;
+
+  put(gGlaze, A, B, q0, q1, bot, bot+F, M.shut);          // מלבן תחתון
+  put(gGlaze, A, B, q0, q1, top-F, top, M.shut);          // מלבן עליון
+  put(gGlaze, A, A+F, q0, q1, bot, top, M.shut);          // מזוזה
+  put(gGlaze, B-F, B, q0, q1, bot, top, M.shut);
+  const nPan = Math.max(2, Math.round((B-A)/95));         // חלוקה לאגפים
+  for(let k=1;k<nPan;k++){
+    const c = A + (B-A)*k/nPan;
+    put(gGlaze, c-2.6, c+2.6, q0, q1, bot+F, top-F, M.shut);
+  }
+  put(gGlaze, A+F, B-F, gp-0.8, gp+0.8, bot+F, top-F, M.glaze);   // זכוכית
+
+  // ארגז תריס מעל הפתח + מסילות בצדדים
+  const bxT = Math.min(top + 23, H_WALL - 2);
+  put(gShutUp, A-7, B+7, of + dir*2, of - dir*20, top + 1, bxT, M.shut);
+  put(gShutUp, A-5, A,   of + dir*1.5, of - dir*6, bot, top + 1, M.shut);
+  put(gShutUp, B,   B+5, of + dir*1.5, of - dir*6, bot, top + 1, M.shut);
+  if(vit){ put(gShutUp, A-5, A, of + dir*1.5, of - dir*6, 0, bot, M.shut);
+           put(gShutUp, B, B+5, of + dir*1.5, of - dir*6, 0, bot, M.shut); }
+
+  // וילון התריס — שלבים. ברירת מחדל: מורם, 10% גלוי; בלחיצה: מושפל 90%
+  const curtain = (g, frac) => {
+    const lo = top - (top - bot) * frac;
+    for(let y = top; y > lo + 1; y -= 8)
+      put(g, A-3, B+3, of + dir*1, of - dir*4, Math.max(lo, y-7.2), y, M.shut);
+  };
+  curtain(gShut10, 0.10);
+  curtain(gShutDn, 0.90);
+}
+
+/* ====================== ריהוט — Modern Traditional ====================== */
+const gFurn = new THREE.Group();
+scene.add(gFurn);
+
+const FC = {
+  walnut : 0x53402c,   // אגוז כהה
+  walnutD: 0x3c2d1e,
+  charcoal:0x3c3d3f,   // נגרות פחם
+  linen  : 0xd8d1c3,   // פשתן בגוון אבן
+  ivory   : 0xeae4d7,  // שנהב
+  brass  : 0xa9873f,   // פליז עתיק מט
+  brassD : 0x856a30,
+  sage   : 0x8d9c84,   // ירוק מרווה
+  cream  : 0xefe8d7,  apple : 0xa8453a, orange: 0xcf7b2e, lemon : 0xd6c15c,
+  grape  : 0x6c4f6d,  clay  : 0xc6b09a, clayD : 0xa89177,  kgreen : 0x8c9b83,  kgreenD: 0x707e69,  fridge : 0xf1eee8,   // חזיתות מטבח
+  blind  : 0xe7e1d4,  blindD : 0xcdc5b4,   // וילון ונציאני
+  silver : 0xd2d7dc,  silverD: 0x9fa7ae,   // כלי כסף
+  stone  : 0xdbd8d0,   // משטח אבן בהיר
+  rugSand: 0xcbbfa4,
+  rugBlue: 0x8e9dad,
+  rugEdge: 0x7b8899,
+  rugTrad: 0xc3ae95,
+  rugTdE : 0x9c8671,
+  steel  : 0xc6c9cb,
+  porc   : 0xf3f1ea,
+  water  : 0x9fc0cf,
+  dark   : 0x2b2b2d,
+  leaf   : 0x6e8c62,
+  leaf2  : 0x8aa478,
+  pot    : 0xcfc2ad,
+  bulb   : 0xfff0c6,
+  art1   : 0x8f9d8a,
+  art2   : 0xbfae8d,
+  oak    : 0xc0a378,   // אלון בהיר מודרני
+  oakD   : 0x9a7f57,
+  matte  : 0x1a1c1f,   // מתכת שחורה מט
+  alu    : 0xb7bbbe,
+  boucle : 0xdfd8cb,   // בוקלה שמנת
+  boucleL: 0xece6db,
+  taupe  : 0xa39a90    // פשתן אפרפר
+};
+
+const _fm = new Map();
+function FM(c, o){
+  const k = c + '|' + (o ? JSON.stringify(o) : '');
+  if(!_fm.has(k)) _fm.set(k, new THREE.MeshLambertMaterial(Object.assign({color:c}, o||{})));
+  return _fm.get(k);
+}
+// כלי הכסף מקבלים חומר מבריק עם הבהק
+_fm.set(FC.silver  + '|', new THREE.MeshPhongMaterial({color:0xdde3e9, shininess:130, specular:0xffffff}));
+_fm.set(FC.silverD + '|', new THREE.MeshPhongMaterial({color:0xa9b1b8, shininess:90,  specular:0xe4eaef}));
+
+/* ---------- עזרי בנייה (קואורדינטות התכנית, ס"מ) ---------- */
+function fb(x0,y0,x1,y1,b,t,c,o){
+  if(x1<x0){const q=x0;x0=x1;x1=q;}  if(y1<y0){const q=y0;y0=y1;y1=q;}
+  return box(gFurn, x0,y0,x1,y1, b,t, FM(c,o));
+}
+
+function fcyl(cx,cy,r,b,t,c,seg){
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r*S, r*S, (t-b)*S, seg||18), FM(c));
+  m.position.set(px(cx), (b+t)/2*S, pz(cy));
+  m.castShadow = true; m.receiveShadow = true; gFurn.add(m); return m;
+}
+function fcyl2(cx,cy,rT,rB,b,t,c){                 // גליל חרוטי (אהילים)
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rT*S, rB*S, (t-b)*S, 22), FM(c));
+  m.position.set(px(cx), (b+t)/2*S, pz(cy));
+  m.castShadow = true; gFurn.add(m); return m;
+}
+function fsph(cx,cy,h,r,c){
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r*S, 14, 12), FM(c));
+  m.position.set(px(cx), h*S, pz(cy));
+  m.castShadow = true; gFurn.add(m); return m;
+}
+function fcylE(cx,cy,rx,ry,b,t,c,seg){            // גליל אליפטי
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, (t-b)*S, seg||32), FM(c));
+  m.scale.set(rx*S, 1, ry*S);
+  m.position.set(px(cx), (b+t)/2*S, pz(cy));
+  m.castShadow = true; m.receiveShadow = true; gFurn.add(m); return m;
+}
+function fcylX(x0,x1,cy,h,r,c){                    // גליל לאורך ציר x של התכנית
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r*S, r*S, (x1-x0)*S, 16), FM(c));
+  m.rotation.z = Math.PI/2;
+  m.position.set(px((x0+x1)/2), h*S, pz(cy));
+  m.castShadow = true; gFurn.add(m); return m;
+}
+function fcylZ(cx,y0,y1,h,r,c){                    // גליל לאורך ציר y של התכנית
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r*S, r*S, (y1-y0)*S, 16), FM(c));
+  m.rotation.x = Math.PI/2;
+  m.position.set(px(cx), h*S, pz((y0+y1)/2));
+  m.castShadow = true; gFurn.add(m); return m;
+}
+function warmLight(cx,cy,h,int,dist){
+  const L = new THREE.PointLight(0xffce8f, int, dist, 1.6);
+  L.position.set(px(cx), h*S, pz(cy));
+  gLamps.add(L); return L;
+}
+
+// קבוצה מקומית מסובבת: +z מקומי = "קדימה" של הרהיט
+function lgroup(cx,cy,deg){
+  const g = new THREE.Group();
+  g.position.set(px(cx), 0, pz(cy));
+  g.rotation.y = deg*Math.PI/180;
+  gFurn.add(g);
+  g.lb = (x0,z0,x1,z1,b,t,c) => {
+    const w=(x1-x0)*S, dp=(z1-z0)*S, h=(t-b)*S;
+    if(w<=0||dp<=0||h<=0) return;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,dp), FM(c));
+    m.position.set((x0+x1)/2*S, (b+t)/2*S, (z0+z1)/2*S);
+    m.castShadow=true; m.receiveShadow=true; g.add(m); return m;
+  };
+  g.lcx = (x0,x1,cz,h,r,c) => {                     // גליל לאורך x מקומי
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r*S,r*S,(x1-x0)*S,14), FM(c));
+    m.rotation.z = Math.PI/2;
+    m.position.set((x0+x1)/2*S, h*S, cz*S);
+    m.castShadow=true; g.add(m); return m;
+  };
+  g.lcz = (cx2,z0,z1,h,r,c) => {                    // גליל לאורך z מקומי
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r*S,r*S,(z1-z0)*S,14), FM(c));
+    m.rotation.x = Math.PI/2;
+    m.position.set(cx2*S, h*S, (z0+z1)/2*S);
+    m.castShadow=true; g.add(m); return m;
+  };
+  return g;
+}
+
+/* ---------- מסגרות מלבניות דקות על קירות (בגוון הקיר) ---------- */
+// side: פאת הקיר שעליה המסגרת. 'N' פני הקיר ב-p והחדר מדרום, וכו'
+function wallFrame(side, p, a0, a1, yb, yt, c, bar, pr){
+  bar = bar||6; pr = pr||2.2;
+  const put = (b0,b1,g0,g1) => {
+    let m;
+    if(side==='N')      m = fb(b0, p, b1, p+pr, g0, g1, c);
+    else if(side==='S') m = fb(b0, p-pr, b1, p, g0, g1, c);
+    else if(side==='W') m = fb(p, b0, p+pr, b1, g0, g1, c);
+    else                m = fb(p-pr, b0, p, b1, g0, g1, c);
+    if(m) m.userData.soft = true;
+  };
+  put(a0, a0+bar, yb, yt);  put(a1-bar, a1, yb, yt);
+  put(a0, a1, yb, yb+bar);  put(a0, a1, yt-bar, yt);
+}
+
+/* ---------- חזיתות ממוסגרות + ידיות פליז ---------- */
+function fronts(x0,y0,x1,y1, side, n, yb, yt, cF, knobH, cK){
+  const horiz = (side==='N'||side==='S');
+  const a0 = horiz ? x0 : y0, a1 = horiz ? x1 : y1;
+  const step = (a1-a0)/n, pr = 1.8, bar = 5;
+  const put = (b0,b1,g0,g1) => {
+    if(side==='S')      fb(b0, y1, b1, y1+pr, g0,g1, cF);
+    else if(side==='N') fb(b0, y0-pr, b1, y0, g0,g1, cF);
+    else if(side==='E') fb(x1, b0, x1+pr, b1, g0,g1, cF);
+    else                fb(x0-pr, b0, x0, b1, g0,g1, cF);
+  };
+  for(let i=0;i<n;i++){
+    const d0 = a0 + i*step + 2.5, d1 = a0 + (i+1)*step - 2.5;
+    put(d0, d0+bar, yb, yt);  put(d1-bar, d1, yb, yt);
+    put(d0, d1, yb, yb+bar);  put(d0, d1, yt-bar, yt);
+    const kx = horiz ? (d0+d1)/2 : (side==='E' ? x1+3 : x0-3);
+    const ky = horiz ? (side==='S' ? y1+3 : y0-3) : (d0+d1)/2;
+    fsph(kx, ky, knobH, 2.4, cK||FC.brass);
+  }
+}
+
+/* ---------- חזיתות שטוחות (סלאב) עם ידיות מקל דקות ---------- */
+function slabs(x0,y0,x1,y1, side, n, yb, yt, cF, hy, cK){
+  const horiz = (side==='N'||side==='S');
+  const a0 = horiz ? x0 : y0, a1 = horiz ? x1 : y1;
+  const step = (a1-a0)/n, pr = 1.6;
+  const put = (b0,b1,g0,g1,c,ex) => {
+    ex = ex || 0;
+    if(side==='S')      fb(b0, y1, b1, y1+pr+ex, g0,g1, c);
+    else if(side==='N') fb(b0, y0-pr-ex, b1, y0, g0,g1, c);
+    else if(side==='E') fb(x1, b0, x1+pr+ex, b1, g0,g1, c);
+    else                fb(x0-pr-ex, b0, x0, b1, g0,g1, c);
+  };
+  for(let i=0;i<n;i++){
+    const d0 = a0 + i*step + 0.9, d1 = a0 + (i+1)*step - 0.9;
+    put(d0, d1, yb, yt, cF);                                      // דלת שטוחה, בלי מסגרת
+    put(d0+2.5, d1-2.5, hy-1.0, hy+1.0, cK||FC.matte, 1.5);       // ידית מקל שחורה מט
+  }
+}
+
+/* ---------- שטיח שטוח מודרני ---------- */
+function rug(x0,y0,x1,y1,cIn,cEd){
+  fb(x0,y0,x1,y1, 1.9, 2.6, cEd);                                  // שתי שכבות בלבד
+  fb(x0+8,y0+8,x1-8,y1-8, 2.6, 3.1, cIn);
+}
+
+/* ---------- כיסא ---------- */
+function chair(cx,cy,deg,arms){
+  const g = lgroup(cx,cy,deg), lb = g.lb;
+  const W=45, D=47, lg=3.6;
+  [[-W/2+2,-D/2+2],[W/2-2-lg,-D/2+2],[-W/2+2,D/2-2-lg],[W/2-2-lg,D/2-2-lg]]
+    .forEach(([a,b]) => lb(a,b,a+lg,b+lg, 0, 43, FC.oak));        // רגליים דקות, אלון בהיר
+  lb(-W/2+1,-D/2+1, W/2-1, D/2-1, 41, 44, FC.oakD);
+  lb(-W/2,-D/2, W/2, D/2, 44, 50, FC.boucle);                     // מושב מרופד
+  lb(-W/2+1,-D/2+2, W/2-1,-D/2+8, 50, 84, FC.boucle);             // גב נמוך מרופד
+  lb(-W/2+3,-D/2+1.4, W/2-3,-D/2+2.2, 54, 80, FC.boucleL);
+  if(arms){
+    [-W/2+1, W/2-4].forEach(a => {                                // משענות יד ישרות
+      lb(a,-D/2+6, a+3, D/2-9, 50, 63, FC.oak);
+      lb(a,-D/2+6, a+3, -D/2+9, 50, 63, FC.oak);
+    });
+  }
+  return g;
+}
+
+/* ---------- שולחן אוכל על שני בסיסים מדורגים ---------- */
+function diningTable(x0,y0,x1,y1){
+  const T = 75, xc = (x0+x1)/2, hw = (x1-x0)/2 - 6;
+  fb(x0,y0,x1,y1, T-4, T, FC.oak);                         // לוח אלון בהיר 4 ס"מ
+  fb(x0+5,y0+5,x1-5,y1-5, T-7.5, T-4, FC.oakD);
+  for(const cy of [y0+26, y1-26]){                         // שתי רגלי U שחורות מט
+    fb(xc-hw, cy-2.4, xc+hw, cy+2.4, 0, 3.2, FC.matte);
+    fb(xc-hw, cy-2.4, xc-hw+4.4, cy+2.4, 0, T-7.5, FC.matte);
+    fb(xc+hw-4.4, cy-2.4, xc+hw, cy+2.4, 0, T-7.5, FC.matte);
+    fb(xc-hw+2, cy-2.2, xc+hw-2, cy+2.2, T-11, T-7.5, FC.matte);
+  }
+  fb(xc-2.2, y0+26, xc+2.2, y1-26, T-13, T-9.5, FC.matte); // קורת חיבור
+}
+
+/* ---------- ספה ---------- */
+function sofa(cx,cy,deg){
+  const g = lgroup(cx,cy,deg), lb = g.lb;
+  const W=210, D=90;
+  [[-W/2+12,-D/2+10],[W/2-16,-D/2+10],[-W/2+12,D/2-14],[W/2-16,D/2-14]]
+    .forEach(([a,b]) => lb(a,b,a+4,b+4, 0, 13, FC.matte));   // רגלי מתכת דקות
+  lb(-W/2,-D/2+2, W/2, D/2-2, 13, 35, FC.boucle);            // מסד נמוך וישר
+  lb(-W/2+19,-D/2+22, -1.5, D/2-4, 35, 46, FC.boucleL);      // שני מושבים עמוקים
+  lb(1.5,-D/2+22, W/2-19, D/2-4, 35, 46, FC.boucleL);
+  lb(-W/2,-D/2, W/2,-D/2+16, 13, 67, FC.boucle);             // גב נמוך
+  lb(-W/2+19,-D/2+14, -1.5,-D/2+25, 46, 65, FC.boucleL);
+  lb(1.5,-D/2+14, W/2-19,-D/2+25, 46, 65, FC.boucleL);
+  [-W/2, W/2-19].forEach(a =>                                // משענות יד ישרות וצרות
+    lb(a,-D/2, a+19, D/2, 13, 55, FC.boucle));
+  lb(-W/2+28,-D/2+15, -W/2+72,-D/2+27, 46, 84, FC.taupe);    // כריות נוי
+  lb(W/2-72,-D/2+15, W/2-28,-D/2+27, 46, 84, FC.sage);
+  return g;
+}
+
+/* ---------- שולחן קפה ---------- */
+function coffeeTable(x0,y0,x1,y1){
+  const T=42, yc=(y0+y1)/2, xc=(x0+x1)/2;
+  fb(x0+2,y0+2,x1-2,y1-2, T-6, T-4, FC.walnutD);
+  fb(x0,y0,x1,y1, T-4, T, FC.walnut);
+  if((x1-x0) >= (y1-y0)){                                  // ציר ארוך לאורך x
+    for(const cx of [x0+26, x1-26]){
+      fb(cx-15, yc-24, cx+15, yc+24,  0,  6, FC.walnutD);
+      fb(cx-11, yc-20, cx+11, yc+20,  6, 12, FC.walnut);
+      fb(cx-6,  yc-16, cx+6,  yc+16, 12, 36, FC.walnut);
+    }
+    fb(x0+26, yc-6, x1-26, yc+6, 14, 22, FC.walnutD);
+    fb(x0+14, yc-18, x0+48, yc+10, T, T+4, FC.sage);
+    fb(x0+16, yc-16, x0+46, yc+8, T+4, T+7, FC.ivory);
+    fcyl(x1-32, yc, 12, T, T+6, FC.brass, 24);
+  }else{                                                   // ציר ארוך לאורך y
+    for(const cy of [y0+26, y1-26]){
+      fb(xc-24, cy-15, xc+24, cy+15,  0,  6, FC.walnutD);
+      fb(xc-20, cy-11, xc+20, cy+11,  6, 12, FC.walnut);
+      fb(xc-16, cy-6,  xc+16, cy+6,  12, 36, FC.walnut);
+    }
+    fb(xc-6, y0+26, xc+6, y1-26, 14, 22, FC.walnutD);
+    fb(xc-18, y0+14, xc+10, y0+48, T, T+4, FC.sage);
+    fb(xc-16, y0+16, xc+8,  y0+46, T+4, T+7, FC.ivory);
+    fcyl(xc, y1-32, 12, T, T+6, FC.brass, 24);
+  }
+}
+
+/* ---------- מיטה + ראש מיטה מרופד ---------- */
+// (mx0..mx1, my0..my1) = המזרן; head = הצד שאליו צמוד ראש המיטה
+function bed(mx0,my0,mx1,my1,head){
+  const HT = 10, HB = 112, ov = 4;
+  fb(mx0+3,my0+3,mx1-3,my1-3, 10, 30, FC.walnutD);
+  [[mx0+4,my0+4],[mx1-12,my0+4],[mx0+4,my1-12],[mx1-12,my1-12]]
+    .forEach(([a,b]) => fb(a,b,a+8,b+8, 0, 12, FC.walnut));
+  fb(mx0,my0,mx1,my1, 30, 55, FC.ivory);                   // מזרן
+  const W = mx1-mx0, L = my1-my0;
+  if(head==='N' || head==='S'){
+    const pz0 = head==='N' ? my0 : my1-46, pz1 = head==='N' ? my0+46 : my1;
+    const dv0 = head==='N' ? my0+58 : my0, dv1 = head==='N' ? my1 : my1-58;
+    fb(mx0-1, dv0, mx1+1, dv1, 55, 66, FC.linen);          // שמיכה
+    fb(mx0-1, head==='N'?dv0:dv1-12, mx1+1, head==='N'?dv0+12:dv1, 66, 69, FC.sage);
+    if(W < 115){ fb(mx0+9, pz0+6, mx1-9, pz1-6, 55, 70, FC.ivory); }   // כרית יחיד
+    else { fb(mx0+8, pz0+6, (mx0+mx1)/2-4, pz1-6, 55, 70, FC.ivory);
+           fb((mx0+mx1)/2+4, pz0+6, mx1-8, pz1-6, 55, 70, FC.ivory); }
+    const h0 = head==='N' ? my0-HT : my1, h1 = head==='N' ? my0 : my1+HT;
+    fb(mx0-ov, h0, mx1+ov, h1, 0, HB, FC.linen);           // ראש מיטה מרופד
+    fb(mx0-ov, head==='N'?h0:h1-3, mx1+ov, head==='N'?h0+3:h1, 0, HB+6, FC.walnut);
+    fcylX(mx0-ov, mx1+ov, (h0+h1)/2, HB, 5, FC.linen);
+  }else{
+    const pz0 = head==='W' ? mx0 : mx1-46, pz1 = head==='W' ? mx0+46 : mx1;
+    const dv0 = head==='W' ? mx0+58 : mx0, dv1 = head==='W' ? mx1 : mx1-58;
+    fb(dv0, my0-1, dv1, my1+1, 55, 66, FC.linen);
+    fb(head==='W'?dv0:dv1-12, my0-1, head==='W'?dv0+12:dv1, my1+1, 66, 69, FC.sage);
+    if(L < 115){ fb(pz0+6, my0+9, pz1-6, my1-9, 55, 70, FC.ivory); }
+    else { fb(pz0+6, my0+8, pz1-6, (my0+my1)/2-4, 55, 70, FC.ivory);
+           fb(pz0+6, (my0+my1)/2+4, pz1-6, my1-8, 55, 70, FC.ivory); }
+    const h0 = head==='W' ? mx0-HT : mx1, h1 = head==='W' ? mx0 : mx1+HT;
+    fb(h0, my0-ov, h1, my1+ov, 0, HB, FC.linen);
+    fb(head==='W'?h0:h1-3, my0-ov, head==='W'?h0+3:h1, my1+ov, 0, HB+6, FC.walnut);
+    fcylZ((h0+h1)/2, my0-ov, my1+ov, HB, 5, FC.linen);
+  }
+}
+
+/* ---------- שידת לילה + מנורת לילה באור חם ---------- */
+function nightstand(x0,y0,x1,y1, front){
+  fb(x0+3,y0+3,x1-3,y1-3, 0, 8, FC.walnutD);
+  fb(x0,y0,x1,y1, 8, 52, FC.walnut);
+  fb(x0-2,y0-2,x1+2,y1+2, 52, 56, FC.walnutD);
+  fronts(x0,y0,x1,y1, front, 2, 14, 48, FC.walnutD, 31);
+}
+function tableLamp(cx,cy,base){
+  fcyl(cx,cy, 8, base, base+3, FC.brassD);
+  fcyl(cx,cy, 1.7, base+3, base+24, FC.brass);
+  fcyl2(cx,cy, 9, 13, base+24, base+44, FC.ivory);
+  warmLight(cx, cy, base+34, 0.5, 3.4);
+}
+
+/* ---------- מנורת קיר באור חם ---------- */
+function wallSconce(side, p, a, h){
+  const d = (side==='N'||side==='W') ? 1 : -1;
+  if(side==='E' || side==='W'){
+    fb(p, a-5, p+d*4, a+5, h-13, h+13, FC.brass);
+    fb(p, a-1.5, p+d*15, a+1.5, h, h+3, FC.brass);
+    fcyl2(p+d*17, a, 7, 10, h+3, h+20, FC.ivory);
+    warmLight(p+d*17, a, h+12, 0.42, 3);
+  }else{
+    fb(a-5, p, a+5, p+d*4, h-13, h+13, FC.brass);
+    fb(a-1.5, p, a+1.5, p+d*15, h, h+3, FC.brass);
+    fcyl2(a, p+d*17, 7, 10, h+3, h+20, FC.ivory);
+    warmLight(a, p+d*17, h+12, 0.42, 3);
+  }
+}
+
+/* ---------- שולחן כתיבה לפי העמדת הריהוט בתוכנית ---------- */
+function desk(x0,y0,x1,y1, front){
+  const T = 75, A = T-22;
+  fb(x0+2,y0+2,x1-2,y1-2, T-9, T-5, FC.walnutD);
+  fb(x0,y0,x1,y1, T-5, T, FC.walnut);                      // לוח עם קצה מרוכך
+  fb(x0+5,y0+5,x1-5,y1-5, A, T-9, FC.walnutD);             // סרגל היקפי
+  let d0,d1,e0,e1,kx,ky;
+  if(front==='S'){      d0=x0+14; d1=x1-14; e0=y1-7;  e1=y1-4;  kx=(x0+x1)/2; ky=y1-3; }
+  else if(front==='N'){ d0=x0+14; d1=x1-14; e0=y0+4;  e1=y0+7;  kx=(x0+x1)/2; ky=y0+3; }
+  else if(front==='E'){ d0=y0+14; d1=y1-14; e0=x1-7;  e1=x1-4;  kx=x1-3; ky=(y0+y1)/2; }
+  else {                d0=y0+14; d1=y1-14; e0=x0+4;  e1=x0+7;  kx=x0+3; ky=(y0+y1)/2; }
+  if(front==='S'||front==='N') fb(d0, e0, d1, e1, A+2, T-11, FC.charcoal);
+  else                         fb(e0, d0, e1, d1, A+2, T-11, FC.charcoal);
+  fsph(kx, ky, (A+T-9)/2, 2.6, FC.brass);                  // ידית פליז עגולה
+  [[x0+4,y0+4],[x1-11,y0+4],[x0+4,y1-11],[x1-11,y1-11]]
+    .forEach(([a,b]) => fb(a,b,a+7,b+7, 0, A+2, FC.walnut));
+  fb(x0+12, y0+12, x0+42, y0+36, T,   T+4, FC.sage);       // ספרים
+  fb(x0+14, y0+14, x0+40, y0+34, T+4, T+7, FC.ivory);
+}
+
+/* ---------- ארון בגדים עם חזיתות ממוסגרות ---------- */
+function wardrobe(x0,y0,x1,y1, front){
+  const H = 224;
+  fb(x0+2,y0+2,x1-2,y1-2, 0, 9, FC.walnutD);
+  fb(x0,y0,x1,y1, 9, H, FC.walnut);
+  fb(x0-3,y0-3,x1+3,y1+3, H, H+7, FC.walnutD);
+  const run = (front==='N'||front==='S') ? (x1-x0) : (y1-y0);
+  fronts(x0,y0,x1,y1, front, Math.max(2, Math.round(run/62)), 14, H-6, FC.walnutD, 112);
+}
+
+/* ---------- וילון בד + מוט פליז ---------- */
+function curtainPair(side, p, a0, a1, top, bot){
+  const d = 13, w = 32, pr = 3;  bot = bot || 0;
+  const panel = (b0,b1) => {
+    let m;
+    if(side==='S')      m = fb(b0, p-d-pr, b1, p-pr, bot, top, FC.linen);
+    else if(side==='N') m = fb(b0, p+pr, b1, p+d+pr, bot, top, FC.linen);
+    else if(side==='W') m = fb(p+pr, b0, p+d+pr, b1, bot, top, FC.linen);
+    else                m = fb(p-d-pr, b0, p-pr, b1, bot, top, FC.linen);
+    if(m){ m.userData.soft = true; m.material = M.linen;
+           const uv = m.geometry.attributes.uv;
+           for(let i=0;i<uv.count;i++) uv.setXY(i, uv.getX(i)*4, uv.getY(i)*9);
+           uv.needsUpdate = true; }
+  };
+  panel(a0-w, a0+6); panel(a1-6, a1+w);
+  if(side==='S' || side==='N')
+    fcylX(a0-w-8, a1+w+8, side==='S' ? p-9 : p+9, top+6, 1.8, FC.brass);
+  else
+    fcylZ(side==='W' ? p+9 : p-9, a0-w-8, a1+w+8, top+6, 1.8, FC.brass);
+}
+
+/* ---------- וילון נגלל ונציאני (שלבים אופקיים, מוטים פתוחים) ---------- */
+function venetian(side, p, a0, a1, top, bot){
+  const horiz = (side==='S' || side==='N');
+  const sgn   = (side==='S' || side==='E') ? -1 : 1;     // לאיזה כיוון נמצא החדר
+  const dIn = 3.5, dep = 5.4;                            // ריחוק מפני הקיר · רוחב השלב
+  const qa = Math.min(p + sgn*dIn, p + sgn*(dIn+dep));
+  const qb = Math.max(p + sgn*dIn, p + sgn*(dIn+dep));
+  const put = (p0,p1, b,t, c) => horiz ? fb(p0, qa, p1, qb, b,t, c)
+                                       : fb(qa, p0, qb, p1, b,t, c);
+  const soft = m => { if(m) m.userData.soft = true; return m; };
+  const ANG = 0.55;                                      // הטיית השלבים ≈ 31°
+
+  soft(put(a0-2, a1+2, top-7.5, top, FC.blindD));        // ארגז עליון
+  for(let y = top-12; y > bot + 3.5; y -= 4.6){          // שלבים
+    const m = soft(put(a0-1, a1+1, y-0.5, y+0.5, FC.blind));
+    if(m){ if(horiz) m.rotation.x = ANG; else m.rotation.z = ANG; }
+  }
+  soft(put(a0-2, a1+2, bot+0.6, bot+2.8, FC.blindD));    // סרגל תחתון
+  for(const f of [0.17, 0.83]){                          // חוטי הטיה
+    const c = a0 + (a1-a0)*f, qm = (qa+qb)/2;
+    const m = horiz ? fcyl(c, qm, 0.35, bot+2, top-7.5, FC.blindD, 6)
+                    : fcyl(qm, c, 0.35, bot+2, top-7.5, FC.blindD, 6);
+    soft(m);
+  }
+}
+
+/* ---------- גוף תאורה לינארי שחור מט מעל שולחן האוכל ---------- */
+function chandelier(cx,cy,ceil){
+  const bar = 166, L = 120;                        // פס 120 ס"מ לאורך השולחן
+  for(const d of [-L*0.33, L*0.33]){               // שני כבלי פלדה דקים
+    fb(cx-0.55, cy+d-0.55, cx+0.55, cy+d+0.55, bar+9, ceil-1.6, FC.matte);
+    fcyl(cx, cy+d, 3.4, ceil-1.6, ceil, FC.matte, 14);
+  }
+  fb(cx-4.6, cy-L/2, cx+4.6, cy+L/2, bar+2.5, bar+9, FC.matte);   // גוף הפס
+  fb(cx-4.0, cy-L/2+0.8, cx+4.0, cy+L/2-0.8, bar, bar+2.5, FC.alu);
+  const warm = warmLight(cx, cy, bar-5, 0.60, 7.0);
+  for(const d of [-L*0.31, 0, L*0.31]){            // שלוש נורות נקודתיות
+    fcyl(cx, cy+d, 2.5, bar-3.5, bar, FC.matte, 12);
+    fsph(cx, cy+d, bar-4.0, 2.1, FC.bulb);
+  }
+  return warm;
+}
+
+/* ---------- כורסה מרופדת ---------- */
+function armchair(cx,cy,deg){
+  const g = lgroup(cx,cy,deg), lb = g.lb;
+  const W=72, D=72;
+  [[-W/2+8,-D/2+8],[W/2-12,-D/2+8],[-W/2+8,D/2-12],[W/2-12,D/2-12]]
+    .forEach(([a,b]) => lb(a,b,a+4,b+4, 0, 13, FC.matte));
+  lb(-W/2,-D/2+2, W/2, D/2-2, 13, 33, FC.boucle);
+  lb(-W/2+11,-D/2+17, W/2-11, D/2-5, 33, 44, FC.boucleL);
+  lb(-W/2,-D/2, W/2,-D/2+13, 13, 65, FC.boucle);
+  lb(-W/2+11,-D/2+11, W/2-11,-D/2+21, 44, 63, FC.boucleL);
+  [-W/2, W/2-11].forEach(a => lb(a,-D/2, a+11, D/2, 13, 53, FC.boucle));
+  lb(-W/2+20,-D/2+15, W/2-20,-D/2+25, 44, 68, FC.taupe);
+  return g;
+}
+
+/* ---------- שולחן קפה אליפטי ---------- */
+function ovalTable(x0,y0,x1,y1){
+  const T = 34, cx=(x0+x1)/2, cy=(y0+y1)/2;
+  const R = Math.min(x1-x0, y1-y0)/2 + 12;                 // לוח עגול ~84 ס"מ
+  fcyl(cx,cy, R*0.44, 0, 2.4, FC.matte, 32);               // בסיס דיסק שחור מט
+  fcyl(cx,cy, 4.0, 2.4, T-3.6, FC.matte, 16);              // עמוד דק
+  fcyl(cx,cy, R-1.6, T-5.4, T-3.6, FC.oakD, 46);
+  fcyl(cx,cy, R, T-3.6, T, FC.oak, 46);                    // לוח אלון בהיר
+  fb(cx-15, cy-21, cx+10, cy-2, T, T+3, FC.dark);          // שני ספרי אמנות
+  fb(cx-13, cy-19, cx+8, cy-4, T+3, T+5.4, FC.linen);
+  fcyl2(cx+5, cy+20, 9.5, 6, T, T+9, FC.stone);            // קערת אבן בהירה
+}
+
+/* ---------- ספריית ספרים בגוון פחם ---------- */
+function bookcase(x0,y0,x1,y1, front, ncol, vitIdx){
+  const H = 206, T = 3;
+  const horiz = (front==='N'||front==='S');
+  const D = horiz ? (y1-y0) : (x1-x0);          // עומק הארון
+  const a0 = horiz ? x0 : y0, a1 = horiz ? x1 : y1;
+  // dep: מרחקים מפני הארון הקדמיים ← קואורדינטה בציר העומק
+  const dep = (d0,d1) => front==='S' ? [y1-d1, y1-d0]
+                       : front==='N' ? [y0+d0, y0+d1]
+                       : front==='W' ? [x0+d0, x0+d1]
+                       :               [x1-d1, x1-d0];
+  const put = (p0,p1, d0,d1, b,t, c,o) => {
+    const [c0,c1] = dep(d0,d1);
+    return horiz ? fb(p0, c0, p1, c1, b,t, c,o) : fb(c0, p0, c1, p1, b,t, c,o);
+  };
+  const at = (pp, dd) => { const [c0] = dep(dd,dd); return horiz ? [pp, c0] : [c0, pp]; };
+
+  fb(x0,y0,x1,y1, 0, 9, FC.walnutD);                      // סרגל בסיס
+  fb(x0-3,y0-3,x1+3,y1+3, H, H+7, FC.walnutD);            // כרכוב
+  put(a0, a0+T, 0, D, 9, H, FC.walnut);                   // דפנות
+  put(a1-T, a1, 0, D, 9, H, FC.walnut);
+  put(a0, a1, D-T, D, 9, H, FC.ivory);                    // גב בהיר
+  put(a0, a1, 0, D, H-T, H, FC.walnut);                   // תקרה
+
+  // ---- חלוקה לעמודות ----
+  const e = [];
+  for(let k=0;k<=ncol;k++) e.push(a0+T + (a1-a0-2*T)*k/ncol);
+  for(let k=1;k<ncol;k++) put(e[k]-1.5, e[k]+1.5, 1, D-T, 9, H-T, FC.walnut);
+
+  // ספרים תורניים: כחול כהה, אדום יין, שחור, חום עור — עם הטבעת זהב
+  const TOR = [0x1b2a4e, 0x6b1a1a, 0x17171c, 0x2f2415, 0x23365e, 0x4f1616, 0x202026, 0x53361d];
+  const SHELVES = [22, 66, 110, 154];
+
+  for(let col=0; col<ncol; col++){
+    const p0 = e[col] + 2, p1 = e[col+1] - 2, wCol = p1 - p0;
+
+    if(col === vitIdx){                                   // ---- ויטרינת כלי כסף ----
+      for(const yb of SHELVES) put(p0, p1, 1, D-T, yb, yb+3, FC.walnut);
+      put(p0, p1, D-T-1.5, D-T, 9, H-T, FC.sage);         // גב בד ירוק מרווה
+      // דלתות זכוכית בשתי אגפים + חיפוי פליז
+      put(p0, p0+2, 0, 2.5, 12, H-T, FC.walnut);          // דלת זכוכית אחת, בלי חוצץ מרכזי
+      put(p1-2, p1, 0, 2.5, 12, H-T, FC.walnut);
+      put(p0, p1, 0.6, 1.4, 12, H-T, 0xcfe3ec, {transparent:true, opacity:0.16});
+      {                                                   // תאורת ויטרינה
+        const [lx,ly] = at((p0+p1)/2, D*0.42);
+        for(const hh of [128, 196]){
+          const L = new THREE.PointLight(0xfff1dc, 0.42, 2.4, 1.4);
+          L.position.set(px(lx), hh*S, pz(ly)); scene.add(L);
+        }
+      }
+      put(p0, p1, 0, 2.5, 12, 15, FC.walnut);
+      put(p0, p1, 0, 2.5, H-T-3, H-T, FC.walnut);
+      { const [kx,ky] = at(p1-6, 0.4); fsph(kx, ky, 108, 1.7, FC.brass); }
+
+      // כלי הכסף
+      const SI = FC.silver, SD = FC.silverD;
+      let [cx,cy] = at(p0 + wCol*0.26, D*0.5);            // גביע קידוש
+      fcyl(cx,cy, 4.6, 25, 26.5, SD, 14); fcyl(cx,cy, 1.4, 26.5, 31, SI, 10);
+      fcyl2(cx,cy, 4.6, 2.6, 31, 42, SI);
+      [cx,cy] = at(p0 + wCol*0.62, D*0.5);                // קנקן
+      fcyl(cx,cy, 5.4, 25, 27, SD, 14); fcyl(cx,cy, 4.2, 27, 40, SI, 14);
+      fcyl2(cx,cy, 2.4, 4.2, 40, 46, SI);
+      for(const f of [0.24, 0.50, 0.76]){                 // זוג פמוטים ועוד אחד
+        const [qx,qy] = at(p0 + wCol*f, D*0.5);
+        fcyl(qx,qy, 4.2, 69, 70.5, SD, 14);
+        fcyl(qx,qy, 1.5, 70.5, 84, SI, 10);
+        fcyl(qx,qy, 2.6, 84, 86.5, SI, 10);
+        fcyl(qx,qy, 1.1, 86.5, 90, 0xe8e2cf, 8);
+      }
+      {                                                   // חנוכייה — 8 קנים ושמש
+        const mid = (p0+p1)/2, arm = Math.min(3.9, (wCol-11)/8);
+        put(mid-12, mid+12, D*0.40, D*0.62, 113, 115.5, SD);           // בסיס
+        put(mid-8,  mid+8,  D*0.44, D*0.58, 115.5, 117.6, SI);
+        put(mid-1.8,mid+1.8,D*0.47, D*0.55, 117.6, 130, SI);           // עמוד
+        put(mid-4*arm-1.3, mid+4*arm+1.3, D*0.48, D*0.54, 130, 132.2, SI);
+        for(let k=-4;k<=4;k++){
+          const [qx,qy] = at(mid + k*arm, D*0.51);
+          const sham = (k === 0);
+          if(sham) fcyl(qx,qy, 1.1, 132.2, 137, SI, 8);                // השמש מוגבה
+          const hb = sham ? 137 : 132.2;
+          fcyl(qx,qy, 1.9, hb, hb+2.3, SI, 10);                        // בזיך
+          fcyl(qx,qy, 1.0, hb+2.3, hb+8.6, 0xe9e3d0, 8);               // נר
+        }
+      }
+      {                                                   // מגדל בשמים
+        const [bx,by] = at(p0 + wCol*0.3, D*0.5);
+        fb(bx-3.5, by-3.5, bx+3.5, by+3.5, 157, 162, SD);
+        fb(bx-2.6, by-2.6, bx+2.6, by+2.6, 162, 182, SI);
+        fcyl2(bx,by, 0.4, 2.6, 182, 192, SI);
+        fsph(bx,by, 194, 1.5, FC.brass);
+      }
+      {                                                   // קופסת אתרוג
+        const [bx,by] = at(p0 + wCol*0.68, D*0.5);
+        fb(bx-6, by-4.5, bx+6, by+4.5, 157, 168, SI);
+        fb(bx-6.5, by-5, bx+6.5, by+5, 168, 170.5, SD);
+      }
+      continue;
+    }
+
+    for(let sh=0; sh<SHELVES.length; sh++){               // ---- מדפי ספרים ----
+      const yb = SHELVES[sh];
+      put(p0, p1, 1, D-T, yb, yb+3, FC.walnut);
+      const nb = Math.max(2, Math.round(wCol/15));
+      for(let k=0;k<nb;k++){
+        const d0 = p0 + wCol*k/nb + 1.2, d1 = p0 + wCol*(k+1)/nb - 1.2;
+        const hh = 27 + ((sh*5 + k*7 + col*3) % 9);
+        const c  = TOR[(sh*3 + k*2 + col) % TOR.length];
+        put(d0, d1, 2.5, D-T-2, yb+3, yb+3+hh, c);
+        put(d0+0.6, d1-0.6, 2.3, 2.6, yb+3+hh*0.62, yb+3+hh*0.70, FC.brass);  // הטבעת זהב
+      }
+    }
+  }
+}
+
+/* ---------- מנורת קריאה עם אהיל בד ---------- */
+function floorLamp(cx,cy){
+  fcyl(cx,cy, 13, 0, 1.8, FC.matte, 30);
+  fcyl(cx,cy, 1.5, 1.8, 137, FC.matte, 12);
+  fcyl(cx,cy, 17, 137, 163, FC.linen, 28);                 // אהיל גליל ישר
+  fcyl(cx,cy, 16.2, 138, 162, FC.ivory, 28);
+  fsph(cx,cy, 147, 5, FC.bulb);
+  warmLight(cx,cy, 147, 0.6, 4.2);
+}
+
+/* ---------- צמח בכלי קרמיקה ---------- */
+function plant(cx,cy){
+  fcyl2(cx,cy, 20, 15, 0, 34, FC.pot, 22);
+  fcyl(cx,cy, 21, 34, 38, FC.pot, 22);
+  fcyl(cx,cy, 18, 36, 39, FC.walnutD, 20);
+  const pts = [[0,0,70],[13,6,88],[-11,9,82],[6,-14,96],[-8,-11,76],[16,-6,64],[-16,4,66]];
+  for(const [dx,dy,h] of pts){
+    fcyl(cx+dx*0.5, cy+dy*0.5, 1.2, 34, h, FC.leaf);
+    fsph(cx+dx, cy+dy, h, 10, (h%2===0)?FC.leaf:FC.leaf2);
+    fsph(cx+dx*0.7, cy+dy*0.7, h-16, 8, FC.leaf2);
+  }
+}
+
+/* ---------- אביזרים סניטריים ---------- */
+function toiletAt(x0,y0,x1,y1, back){      // back: הקיר שאליו הניאגרה צמודה
+  const horiz = (back==='N'||back==='S');
+  if(horiz){
+    const cy = back==='N' ? y0 : y1, s = back==='N' ? 1 : -1;
+    fb(x0+2, cy, x1-2, cy+s*16, 0, 80, FC.porc);
+    fb(x0+6, cy+s*14, x1-6, cy+s*(y1-y0), 0, 38, FC.porc);
+    fb(x0+4, cy+s*16, x1-4, cy+s*(y1-y0-2), 38, 41, FC.ivory);
+  }else{
+    const cx = back==='W' ? x0 : x1, s = back==='W' ? 1 : -1;
+    fb(cx, y0+2, cx+s*16, y1-2, 0, 80, FC.porc);
+    fb(cx+s*14, y0+6, cx+s*(x1-x0), y1-6, 0, 38, FC.porc);
+    fb(cx+s*16, y0+4, cx+s*(x1-x0-2), y1-4, 38, 41, FC.ivory);
+  }
+}
+function vanityAt(x0,y0,x1,y1, front, mirror){
+  fb(x0+2,y0+2,x1-2,y1-2, 0, 8, FC.dark);
+  fb(x0,y0,x1,y1, 8, 80, FC.charcoal);
+  fb(x0-2,y0-2,x1+2,y1+2, 80, 84, FC.stone);
+  fronts(x0,y0,x1,y1, front, 2, 14, 76, FC.dark, 46);
+  const cx=(x0+x1)/2, cy=(y0+y1)/2;
+  fcyl(cx, cy, Math.min(x1-x0,y1-y0)*0.32, 84, 92, FC.porc, 22);
+  // ברז פליז
+  const horiz = (front==='N'||front==='S');
+  const tx = horiz ? cx : (front==='E' ? x0+10 : x1-10);
+  const ty = horiz ? (front==='S' ? y0+10 : y1-10) : cy;
+  fcyl(tx, ty, 2, 84, 112, FC.brass);
+  if(horiz) fb(tx-2, front==='S'? ty : ty-14, tx+2, front==='S'? ty+14 : ty, 108, 112, FC.brass);
+  else      fb(front==='E'? tx : tx-14, ty-2, front==='E'? tx+14 : tx, ty+2, 108, 112, FC.brass);
+  if(mirror){
+    if(front==='S')      fb(cx-34, y0-1.5, cx+34, y0, 110, 190, FC.glassD||0x8a9499);
+    else if(front==='N') fb(cx-34, y1, cx+34, y1+1.5, 110, 190, 0x8a9499);
+    else if(front==='E') fb(x0-1.5, cy-34, x0, cy+34, 110, 190, 0x8a9499);
+    else                 fb(x1, cy-34, x1+1.5, cy+34, 110, 190, 0x8a9499);
+  }
+}
+
+/* ============================================================
+   פריסת הריהוט — לפי קואורדינטות התכנית
+   ============================================================ */
+
+/* ---------- סלון: פינת אוכל — לפי העמדת הריהוט בתוכנית ---------- */
+diningTable(752, 726, 842, 906);                     // 180×90, באגף המערבי של הסלון
+// 3 כיסאות בכל צד + כיסא עם משענות יד בכל ראש, מוכנסים 12 ס"מ
+chair(741, 756,  90, false); chair(741, 816,  90, false); chair(741, 876,  90, false);
+chair(853, 756, -90, false); chair(853, 816, -90, false); chair(853, 876, -90, false);
+chair(797, 715,   0, true);  chair(797, 917, 180, true);
+chandelier(797, 816, H_WALL);
+
+/* ---------- סלון: פינת ישיבה — לפי התוכנית ---------- */
+rug(1122, 856, 1263, 1103, FC.rugSand, FC.rugBlue);  // 141×247
+sofa(1247, 979, -90);                                // 210×90, גב לקיר המזרחי
+armchair(1142, 908, 50);                             // כורסה מסובבת 45°
+ovalTable(1157, 946, 1217, 1050);                    // שולחן קפה אליפטי 60×104
+floorLamp(1104, 902);
+// ספריית ספרים בצורת L בפינה הצפון-מזרחית (במקום טלוויזיה)
+bookcase(1155, 690, 1292, 720, 'S', 4);
+bookcase(1262, 720, 1292, 849, 'W', 3, 0);
+plant(890, 545);
+// מזנון אלון שטוח על רגלי מתכת דקות + הדפס במסגרת שחורה דקה
+for(const cx of [931, 1037]) fb(cx-2, 515, cx+2, 544, 0, 14, FC.matte);
+fb(919, 507, 1049, 552, 14, 68, FC.oak);
+fb(917, 505, 1051, 554, 68, 72, FC.oakD);
+slabs(919, 507, 1049, 552, 'S', 2, 18, 64, FC.oak, 60);
+fb(944, 507, 1026, 509.6, 126, 234, FC.matte);       // מסגרת שחורה דקה
+fb(947, 507.6, 1023, 510, 129, 231, FC.art1);
+fb(947, 508.2, 1023, 510, 129, 170, FC.art2);
+// אגרטל קרמיקה עם ענפי ירק
+fcyl2(936, 530, 8, 6, 90, 96, FC.clayD);
+fcyl2(936, 530, 13, 8, 96, 116, FC.clay);
+fcyl2(936, 530, 7, 13, 116, 130, FC.clay);
+for(const [dx,dy,hh] of [[0,0,52],[-5,3,44],[5,-3,40],[3,5,34]]){
+  fcyl(936+dx*0.4, 530+dy*0.4, 0.8, 126, 130+hh, FC.leaf);
+  fsph(936+dx, 530+dy, 130+hh, 5.5, FC.leaf2);
+  fsph(936+dx*0.7, 530+dy*0.7, 130+hh*0.62, 4.4, FC.leaf);
+}
+fb(1020, 520, 1042, 544, 90, 95, FC.walnutD);        // ספרים
+fb(1022, 522, 1040, 542, 95, 99, FC.ivory);
+// נוי על השולחן
+// קערת פירות על רגל פליז
+fcyl(797, 816, 8, 75, 78, FC.brassD, 20);
+fcyl(797, 816, 2.6, 78, 82, FC.brass, 14);
+fcyl2(797, 816, 17, 7, 82, 90, FC.brass);
+for(const [dx,dy,r,c] of [[0,0,5.4,FC.orange],[-7,-3,5.0,FC.apple],[7,-4,4.6,FC.lemon],
+                          [-4,7,4.8,FC.leaf],[6,6,4.4,FC.apple],[0,-8,4.2,FC.grape],
+                          [-9,3,4.0,FC.lemon],[9,2,4.2,FC.orange]])
+  fsph(797+dx, 816+dy, 90+r*0.75, r, c);
+for(const cy of [776, 856]){
+  fcyl(797, cy, 4.5, 75, 78, FC.brass);
+  fcyl(797, cy, 1.6, 78, 96, FC.brass);
+  fcyl(797, cy, 2.1, 96, 112, FC.ivory);
+  fsph(797, cy, 114, 1.8, FC.bulb);
+}
+// הקירות בסלון נשארים חלקים — בלי מסגרות נוי
+
+/* ---------- מטבח: שדרה מערבית + שדרה דרומית ---------- */
+// מקרר
+fb(713, 1022, 783, 1092, 0, 190, FC.fridge);
+fb(777, 1024, 783, 1090, 4, 188, FC.steel);
+fcylZ(780, 1030, 1084, 150, 1.8, FC.matte);
+// עמוד תנור
+fb(713, 1092, 773, 1182, 0, 8, FC.charcoal);
+fb(713, 1092, 773, 1182, 8, 215, FC.kgreen);
+slabs(713, 1092, 773, 1182, 'E', 1, 140, 210, FC.kgreen, 146);
+fb(773, 1100, 775, 1174, 78, 132, FC.dark);          // חזית תנור
+fb(773, 1104, 776, 1170, 124, 130, FC.matte);
+fb(773, 1100, 775, 1174, 32, 72, FC.dark);           // תנור שני / מגירה
+// ארונות תחתונים + משטח אבן + כיריים
+fb(713, 1182, 773, 1467, 0, 8, FC.charcoal);
+fb(713, 1182, 773, 1467, 8, 88, FC.kgreen);
+slabs(713, 1182, 773, 1467, 'E', 5, 14, 84, FC.kgreen, 80);
+fb(713, 1182, 776, 1213, 88, 92, FC.stone);          // משטח עם חיתוך לכיור
+fb(713, 1273, 776, 1467, 88, 92, FC.stone);
+fb(713, 1213, 722, 1273, 88, 92, FC.stone);
+fb(765, 1213, 776, 1273, 88, 92, FC.stone);
+fb(713, 1182, 716, 1467, 92, 148, FC.stone);         // גב משטח
+fb(722, 1213, 765, 1273, 72, 90, FC.steel);          // כיור 1 — שדרה מערבית
+fb(725, 1216, 762, 1270, 74, 75, FC.water);
+fcyl(730, 1221, 2.0, 90, 122, FC.matte, 12);        // ברז גוזנק שחור מט
+fb(728.2, 1221, 731.8, 1240, 119, 122.6, FC.matte);
+fb(728.4, 1238, 731.6, 1241.6, 112, 119, FC.matte);
+fb(718, 1325, 772, 1385, 92, 94.5, FC.dark);         // כיריים
+for(const cy of [1341, 1369]) for(const cx of [733, 757]) fcyl(cx, cy, 7, 94.5, 96, FC.steel, 16);
+// קולט אדים טלסקופי מתחת לארון העליון, מעל הכיריים
+fb(713, 1318, 766, 1392, 141, 148, FC.alu);
+fb(766, 1318, 768.5, 1392, 141, 149, FC.matte);
+fb(713, 1319, 764, 1391, 139.5, 141, FC.matte);
+// ארונות עליונים
+fb(713, 1182, 748, 1407, 148, 215, FC.kgreen);
+slabs(713, 1182, 748, 1407, 'E', 4, 152, 211, FC.kgreen, 155.5);
+// שדרה דרומית: ארונות + כיור מתחת לחלון
+fb(773, 1404, 990, 1467, 0, 8, FC.charcoal);
+fb(773, 1404, 990, 1467, 8, 88, FC.kgreen);
+slabs(773, 1404, 990, 1467, 'N', 4, 14, 84, FC.kgreen, 80);
+fb(773, 1401, 843, 1467, 88, 92, FC.stone);
+fb(933, 1401, 990, 1467, 88, 92, FC.stone);
+fb(843, 1401, 933, 1417, 88, 92, FC.stone);
+fb(843, 1457, 933, 1467, 88, 92, FC.stone);
+venetian('S', 1467, 802, 922, W_HEAD, W_SILL);       // וילון ונציאני במטבח
+fb(843, 1417, 933, 1457, 72, 90, FC.steel);          // כיור 2 — מתחת לחלון
+fb(846, 1420, 930, 1454, 74, 75, FC.water);
+fcyl(888, 1422, 2.0, 90, 122, FC.matte, 12);        // ברז גוזנק שחור מט
+fb(886.2, 1422, 889.8, 1441, 119, 122.6, FC.matte);
+fb(886.4, 1439, 889.6, 1442.6, 112, 119, FC.matte);
+fb(933, 1432, 990, 1467, 148, 215, FC.kgreen);        // ארון עליון בצד החלון
+slabs(933, 1432, 990, 1467, 'W', 1, 152, 211, FC.kgreen, 155.5);
+
+/* ---------- ח. שינה / ממ"ד (356×274) — 2 מיטות יחיד, ראש לקיר המערבי ---------- */
+bed(28, 81, 204, 161, 'W');                          // 176×80
+bed(28, 161, 204, 241, 'W');                         // 176×80
+nightstand(18, 26, 54, 81, 'S');   tableLamp(36, 48, 56);
+nightstand(18, 241, 54, 296, 'N'); tableLamp(36, 275, 56);
+fb(24, 60, 50, 76, 56, 60, FC.sage);   fb(26, 62, 48, 74, 60, 63, FC.ivory);   // ספרים
+fb(24, 246, 50, 262, 56, 60, FC.walnutD); fb(26, 248, 48, 260, 60, 62.5, FC.ivory);
+rug(214, 92, 300, 240, FC.rugTrad, FC.rugTdE);       // שטיח רוץ לצד המיטות
+wardrobe(316, 32, 377, 190, 'W');
+curtainPair('S', 299, 50, 146, 244);
+wallFrame('N', 20, 150, 282, 95, 215, W_EXT);
+
+/* ---------- ח. שינה 2 (350×270) — מיטה אחת, בגלל היציאה למרפסת ---------- */
+wardrobe(226, 334, 371, 395, 'S');                   // ארון 145×61 על הקיר הצפוני
+bed(232, 528, 407, 606, 'W');                        // מיטת יחיד, ראש לקיר המערבי
+wallSconce('W', 222, 567, 150);
+desk(528, 494, 571, 602, 'W');  chair(508, 548, 90, false);
+curtainPair('W', 222, 403, 495, 244);
+wallFrame('N', 334, 410, 560, 95, 215, W_EXT);
+
+/* ---------- ח. שינה 3 (350×265) — 2 מיטות יחיד ---------- */
+bed(236, 860, 416, 940, 'W');
+bed(236, 1047, 416, 1125, 'W');
+wallSconce('W', 222, 898, 150);  wallSconce('W', 222, 1085, 150);
+desk(226, 948, 263, 1041, 'E');  chair(274, 995, -90, false);
+wardrobe(514, 949, 574, 1125, 'W');
+curtainPair('S', 1127, 247, 368, 244, 70);
+venetian('S', 1127, 246, 366, W_HEAD, W_SILL);     // וילון ונציאני
+wallFrame('N', 857, 440, 560, 95, 215, W_EXT);
+
+/* ---------- ח. שינה 4 (279×325) — 2 מיטות יחיד ---------- */
+wardrobe(422, 1137, 619, 1197, 'S');                 // ארון 197×60 על הקיר הצפוני
+bed(422, 1277, 503, 1457, 'S');
+bed(623, 1277, 703, 1457, 'S');
+wallSconce('W', 420, 1300, 150);  wallSconce('E', 703, 1300, 150);
+desk(516, 1426, 610, 1464, 'N');  chair(563, 1415, 0, false);
+curtainPair('S', 1467, 437, 557, 244, 80);
+venetian('S', 1467, 435, 554, W_HEAD, W_SILL);     // וילון ונציאני
+wallFrame('E', 703, 1205, 1265, 95, 215, W_INT);
+
+/* ---------- מ. שרות ---------- */
+fb(282, 619, 402, 679, 0, 8, FC.charcoal);
+fb(282, 619, 402, 679, 8, 200, FC.cream);
+fronts(282, 619, 402, 679, 'S', 2, 14, 194, FC.cream, 110);
+for(const x0 of [232, 302]){                         // מכונת כביסה + מייבש
+  fb(x0, 783, x0+60, 843, 0, 85, FC.porc);
+  fb(x0+2, 781, x0+58, 783, 6, 83, FC.steel);
+  fcylZ(x0+30, 777, 783, 44, 19, FC.glassD||0x7f8a90);
+  fcylZ(x0+30, 775, 779, 44, 21, FC.steel);
+}
+fb(222, 777, 402, 783, 85, 89, FC.stone);
+
+/* ---------- ח. רחצה ראשית ---------- */
+toiletAt(432, 619, 472, 684, 'N');
+vanityAt(487, 619, 577, 669, 'S', true);
+fb(427, 777, 572, 847, 0, 55, FC.porc);              // אמבט
+fb(433, 783, 566, 841, 44, 46, FC.water);
+fcyl(560, 812, 2, 55, 92, FC.brass);
+fb(540, 810, 560, 814, 88, 92, FC.brass);
+
+/* ---------- ח. רחצה צפונית ---------- */
+fb(397, 18, 490, 111, 0, 6, FC.porc);                // מקלחת
+fb(487, 18, 490, 111, 6, 200, 0x9fc5d6);
+fb(397, 108, 490, 111, 6, 200, 0x9fc5d6);
+fcyl(440, 60, 9, 196, 200, FC.brass, 18);
+fb(397, 55, 401, 65, 196, 200, FC.brass);
+vanityAt(497, 18, 577, 68, 'S', true);
+toiletAt(397, 119, 437, 184, 'W');
+
+/* ---------- שירותים + כיור רחצה במבואה ---------- */
+toiletAt(842, 334, 882, 399, 'N');
+vanityAt(730, 334, 800, 384, 'S', true);
+
+/* ---------- מחסן דירתי: מדפים ---------- */
+for(const [x0,y0,x1,y1] of [[852,28,912,314],[597,18,697,58]]){
+  fb(x0,y0,x1,y1, 0, 6, FC.charcoal);
+  fb(x0,y0,x0+4,y1, 6, 210, FC.charcoal);
+  fb(x1-4,y0,x1,y1, 6, 210, FC.charcoal);
+  for(const h of [44, 84, 124, 164, 204]) fb(x0,y0,x1,y1, h, h+3, FC.cream);
+}
+
+/* ---------- וילון יציאה למרפסת הסלון ---------- */
+curtainPair('S', 1127, 1045, 1266, 250);
+
+/* ---------- גופי תאורה שקועים ---------- */
+for(const [cx,cy,lit] of [[200,150,0],[400,470,0],[400,990,0],[560,1300,0],
+                          [850,1240,1],[850,600,1],[645,730,1]]){
+  fcyl(cx, cy, 11, H_WALL-4, H_WALL-1, FC.brass, 18);
+  fcyl(cx, cy, 8, H_WALL-5, H_WALL-4, FC.bulb, 18);
+  if(lit) warmLight(cx, cy, H_WALL-10, 0.5, 6);
+}
+
+// ---- תוויות חדרים (קנבס, בלי קבצי תמונה) ----
+function makeLabel(title, sub){
+  const pad = 18, fs = 46, fs2 = 32;
+  const cv = document.createElement('canvas');
+  const ctx = cv.getContext('2d');
+  ctx.font = `600 ${fs}px "Segoe UI","Assistant",Arial`;
+  const w1 = ctx.measureText(title).width;
+  ctx.font = `400 ${fs2}px "Segoe UI","Assistant",Arial`;
+  const w2 = sub ? ctx.measureText(sub).width : 0;
+  const W = Math.ceil(Math.max(w1, w2) + pad*2);
+  const H = Math.ceil(fs + (sub ? fs2 + 10 : 0) + pad*2);
+  cv.width = W; cv.height = H;
+
+  const c = cv.getContext('2d');
+  c.fillStyle = 'rgba(255,255,255,.88)';
+  c.strokeStyle = 'rgba(60,55,45,.22)'; c.lineWidth = 2;
+  const r = 16;
+  c.beginPath();
+  c.moveTo(r,0); c.lineTo(W-r,0); c.quadraticCurveTo(W,0,W,r);
+  c.lineTo(W,H-r); c.quadraticCurveTo(W,H,W-r,H);
+  c.lineTo(r,H); c.quadraticCurveTo(0,H,0,H-r);
+  c.lineTo(0,r); c.quadraticCurveTo(0,0,r,0); c.closePath();
+  c.fill(); c.stroke();
+
+  c.textAlign = 'center';
+  c.fillStyle = '#1c1b19';
+  c.direction = 'rtl';
+  c.font = `600 ${fs}px "Segoe UI","Assistant",Arial`;
+  c.fillText(title, W/2, pad + fs*0.82);
+  if(sub){
+    c.fillStyle = '#6d6a64';
+    // שורת המידות מתחילה בספרה – בכיוון RTL הסדר מתהפך, לכן LTR
+    c.direction = /^[0-9]/.test(sub) ? 'ltr' : 'rtl';
+    c.font = `400 ${fs2}px "Segoe UI","Assistant",Arial`;
+    c.fillText(sub, W/2, pad + fs + 8 + fs2*0.8);
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  const spr = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, depthTest:false, transparent:true}));
+  const k = 0.0062;
+  spr.scale.set(W*k, H*k, 1);
+  spr.renderOrder = 999;
+  return spr;
+}
+for(const r of ROOMS){
+  let cx, cy;
+  if(LABEL_AT[r.n]) [cx, cy] = LABEL_AT[r.n];
+  else{
+    const b = r.p[0]; cx = (b[0]+b[2])/2; cy = (b[1]+b[3])/2;
+  }
+  const s = makeLabel(r.n, r.d);
+  s.position.set(px(cx), 1.45, pz(cy));
+  gLabels.add(s);
+}
+
+/* ====================== ממשק ====================== */
+const bLabels = document.getElementById('bLabels');
+const bLow    = document.getElementById('bLow');
+const bTop    = document.getElementById('bTop');
+const bReset  = document.getElementById('bReset');
+const bFurn   = document.getElementById('bFurn');
+
+bFurn.onclick = () => {
+  gFurn.visible = !gFurn.visible;
+  bFurn.classList.toggle('on', gFurn.visible);
+};
+
+let labelsOn = true;
+bLabels.onclick = () => {
+  labelsOn = !labelsOn;
+  bLabels.classList.toggle('on', labelsOn);
+};
+bLow.onclick = () => {
+  const low = gWalls.visible;        // כרגע מוצגים הקירות המלאים
+  gLow.visible = low; gWalls.visible = !low;
+  bLow.classList.toggle('on', low);
+  syncOpenings();
+};
+
+const bShut = document.getElementById('bShut');
+let shutDown = false;
+function syncOpenings(){
+  const full = gWalls.visible;
+  gGlaze.visible = full; gShutUp.visible = full;
+  gShut10.visible = full && !shutDown;
+  gShutDn.visible = full && shutDown;
+}
+bShut.onclick = () => {
+  shutDown = !shutDown;
+  bShut.classList.toggle('on', shutDown);
+  syncOpenings();
+};
+bTop.onclick   = () => { stopTour(); applyView(V_TOP); };
+bReset.onclick = () => { stopTour(); applyView(V_OBL); };
+const bInfo = document.getElementById('bInfo');
+bInfo.onclick = () => {
+  const hud = document.getElementById('hud');
+  const show = hud.style.display === 'none';
+  hud.style.display = show ? '' : 'none';
+  bInfo.classList.toggle('on', show);
+};
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+/* ---------- יום / ערב ---------- */
+const bNight = document.getElementById('bNight');
+let night = false;
+function setNight(on){
+  night = on;
+  if(on){
+    scene.remove(gDay); scene.add(gLamps);
+    hemi.color.set(0x4b5a74); hemi.groundColor.set(0x241f1a); hemi.intensity = 0.42;
+    sun.visible = false; fill.visible = false;
+    scene.background.set(0x11141b);
+    scene.fog.color.set(0x11141b); scene.fog.near = 18; scene.fog.far = 62;
+    renderer.toneMappingExposure = 1.55;
+    document.body.style.background = '#11141b';
+  }else{
+    scene.add(gDay); scene.remove(gLamps);
+    hemi.color.set(0xe8f0fb); hemi.groundColor.set(0xbdb3a1); hemi.intensity = 1.9;
+    sun.visible = true; fill.visible = true;
+    scene.background.set(0xe8e4dc);
+    scene.fog.color.set(0xe8e4dc); scene.fog.near = 28; scene.fog.far = 72;
+    renderer.toneMappingExposure = 1.25;
+    document.body.style.background = '#e8e4dc';
+  }
+  bNight.classList.toggle('on', on);
+}
+setNight(false);
+bNight.onclick = () => setNight(!night);
+
+/* ---------- מסלול מצלמה: מלמעל ← זווית ← מתוך הסלון ---------- */
+const V_TOP   = {p:new THREE.Vector3(0, 23.5, 0.001),        t:new THREE.Vector3(0, 0, 0),    f:42};
+const V_OBL   = {p:HOME.clone(),                              t:new THREE.Vector3(0, 0, 0),    f:42};
+const V_SALON = {p:new THREE.Vector3(px(1100),1.56, pz(628)),  t:new THREE.Vector3(px(790),  1.00, pz(1000)), f:58};
+const V_SIT   = {p:new THREE.Vector3(px(1000),1.52, pz(1105)), t:new THREE.Vector3(px(1265), 1.05, pz(880)),  f:58};
+const V_KIT   = {p:new THREE.Vector3(px(968), 1.52, pz(1158)), t:new THREE.Vector3(px(752),  1.02, pz(1396)), f:56};
+let tour = null;
+function applyView(v){
+  setWalk(false);
+  camera.up.set(0,1,0);
+  camera.rotation.set(0,0,0);
+  camera.position.copy(v.p);
+  controls.target.copy(v.t);
+  camera.fov = v.f || 42; camera.updateProjectionMatrix();
+  camera.lookAt(controls.target);
+}
+function playTour(){
+  applyView(V_TOP);
+  controls.enabled = false;
+  tour = {i:0, t:0, legs:[
+    {a:V_TOP, b:V_TOP,   d:1.2},
+    {a:V_TOP, b:V_OBL,   d:2.6},
+    {a:V_OBL, b:V_OBL,   d:0.8},
+    {a:V_OBL, b:V_SALON, d:3.6}
+  ]};
+}
+function stopTour(){
+  if(!tour) return;
+  tour = null; setTag('');
+  const sx = camera.position.x/S + CX, sy = camera.position.z/S + CY;
+  if(camera.position.y < 3 && onSlab(sx, sy)){     // נעצר בתוך הדירה — להישאר במצב פנים
+    const d = new THREE.Vector3(); camera.getWorldDirection(d);
+    enterInterior(nearestSpot(sx, sy));
+    walk.yaw = Math.atan2(-d.x, -d.z);
+    walk.pitch = -0.14;
+  }else controls.enabled = !walk;
+}
+for(let i=0;i<3;i++)
+  document.getElementById(['bSalon','bSit','bKit'][i]).onclick = () => {
+    stopTour(); enterInterior(i, [HERO[i].lx, HERO[i].ly], HERO[i].f);
+  };
+
+
+/* ---------- יצוא תמונה נקייה ברזולוציה גבוהה ---------- */
+function shoot(w, h){
+  const labOn = gLabels.visible, tagTxt = tagEl ? tagEl.textContent : '';
+  gLabels.visible = false;
+  if(tagEl) tagEl.textContent = '';
+  const old = new THREE.Vector2(); renderer.getSize(old);
+  const opr = renderer.getPixelRatio();
+  renderer.setPixelRatio(1);
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+  const url = renderer.domElement.toDataURL('image/png');
+  renderer.setPixelRatio(opr);
+  renderer.setSize(old.x, old.y, false);
+  camera.aspect = old.x / old.y; camera.updateProjectionMatrix();
+  gLabels.visible = labOn;
+  if(tagEl) tagEl.textContent = tagTxt;
+  return url;
+}
+const shotBox = document.getElementById('shotBox');
+document.getElementById('bShot').onclick = () => {
+  const url = shoot(2560, 1440);
+  shotBox.querySelector('img').src = url;
+  const a = shotBox.querySelector('a');
+  a.href = url;
+  a.download = 'apt11-' + Date.now() + '.png';
+  shotBox.style.display = 'flex';
+};
+shotBox.querySelector('button').onclick = () => { shotBox.style.display = 'none'; };
+shotBox.addEventListener('click', ev => { if(ev.target === shotBox) shotBox.style.display = 'none'; });
+addEventListener('wheel', () => { if(!walk) stopTour(); }, {passive:true});
+
+/* ====================== מפת תנגשויות להליכה ====================== */
+// כל קטע קיר שאינו פתח ברצפה חוסם; מעקות המרפסות חוסמים גם הם
+const BLOCK = [];
+for(const w of WALLS){
+  const [x0,y0,x1,y1] = w.r;
+  const vert = (x1-x0) < (y1-y0);
+  const a0 = vert ? y0 : x0, a1 = vert ? y1 : x1;
+  const seg = (pa,pb) => { if(pb - pa > 0.5)
+    BLOCK.push(vert ? [x0,pa,x1,pb] : [pa,y0,pb,y1]); };
+  let cur = a0;
+  for(const op of (w.o||[]).slice().sort((u,v)=>u.a-v.a)){
+    seg(cur, op.a);
+    if(op.bot > 0) seg(op.a, op.b);      // חלון — הקיר שמתחתיו חוסם
+    cur = op.b;
+  }
+  seg(cur, a1);
+}
+// הרצפות — אי אפשר לצאת אל מחוץ לדירה ולמרפסות
+const SLABS = SLAB_APT.concat(SLAB_BAL);
+const R_BODY = 18;
+function hitsWall(x,y){
+  for(const b of BLOCK)
+    if(x > b[0]-R_BODY && x < b[2]+R_BODY && y > b[1]-R_BODY && y < b[3]+R_BODY) return true;
+  return false;
+}
+function onSlab(x,y){
+  for(const f of SLABS)
+    if(x > f[0]-6 && x < f[2]+6 && y > f[1]-6 && y < f[3]+6) return true;
+  return false;
+}
+const canStand = (x,y) => onSlab(x,y) && !hitsWall(x,y);
+
+/* ====================== מצב פנים: עמדות וחצים על הרצפה ====================== */
+const EYE = 1.62;
+const bWalk    = document.getElementById('bWalk');
+const walkHelp = document.getElementById('walkHelp');
+const helpBox  = document.getElementById('help');
+const keys = Object.create(null);
+let walk = null, glide = null, cur = 0;
+
+/* --- מרחק מהקיר הקרוב ביותר --- */
+function clearance(x,y){
+  let best = 1e9;
+  for(const b of BLOCK){
+    const dx = Math.max(b[0]-x, 0, x-b[2]);
+    const dy = Math.max(b[1]-y, 0, y-b[3]);
+    const d  = Math.hypot(dx,dy);
+    if(d < best) best = d;
+  }
+  return best;
+}
+
+/* --- העמדות: שלוש עמדות הצילום, עמדה לכל חדר, ועמדת מעבר בכל פתח --- */
+const HERO = [
+  {x:1100, y: 628, lx: 790, ly:1000, f:62, n:'סלון · פינת אוכל'},
+  {x:1000, y:1105, lx:1265, ly: 880, f:62, n:'סלון · פינת ישיבה'},
+  {x: 968, y:1158, lx: 752, ly:1396, f:60, n:'מטבח'}
+];
+const SPOTS = HERO.map(h => ({x:h.x, y:h.y, n:h.n}));
+const CELL = 165;                                           // צפיפות העמדות בחדר
+for(const r of ROOMS)
+  for(const q of r.p){
+    const nx = Math.max(1, Math.round((q[2]-q[0])/CELL));
+    const ny = Math.max(1, Math.round((q[3]-q[1])/CELL));
+    for(let a=0;a<nx;a++) for(let b=0;b<ny;b++){
+      const x0 = q[0] + (q[2]-q[0])*a/nx, x1 = q[0] + (q[2]-q[0])*(a+1)/nx;
+      const y0 = q[1] + (q[3]-q[1])*b/ny, y1 = q[1] + (q[3]-q[1])*(b+1)/ny;
+      let bp = null, bc = 0;
+      for(let x = x0+8; x <= x1-8; x += 12)
+        for(let y = y0+8; y <= y1-8; y += 12){
+          if(!canStand(x,y)) continue;
+          const c = clearance(x,y);
+          if(c > bc){ bc = c; bp = [x,y]; }
+        }
+      if(bp && bc > 21 && !SPOTS.some(t => Math.hypot(t.x-bp[0], t.y-bp[1]) < 120))
+        SPOTS.push({x:bp[0], y:bp[1], n:r.n});
+    }
+  }
+for(const w of WALLS){                                      // עמדות בכל דלת
+  const [x0,y0,x1,y1] = w.r;
+  const vert = (x1-x0) < (y1-y0);
+  const th   = vert ? (x1-x0) : (y1-y0);
+  const add  = sp => { sp.door = true;
+    const near = SPOTS.find(t => Math.hypot(t.x-sp.x, t.y-sp.y) < 32);
+    if(near){ near.door = true; return; }
+    if(canStand(sp.x, sp.y)) SPOTS.push(sp); };
+  for(const op of (w.o||[])){
+    if(op.bot > 0) continue;                                // חלון אינו מעבר
+    const m = (op.a + op.b)/2;
+    const c = vert ? {x:(x0+x1)/2, y:m} : {x:m, y:(y0+y1)/2};
+    const d = th/2 + 48;                                    // עמדת גישה משני הצדדים
+    add(c);
+    add(vert ? {x:c.x-d, y:c.y} : {x:c.x, y:c.y-d});
+    add(vert ? {x:c.x+d, y:c.y} : {x:c.x, y:c.y+d});
+  }
+}
+/* --- שתי עמדות צפייה לכל חדר: מהדלת פנימה, ומהנקודה המיטבית אל הדלת --- */
+const ROOMVIEWS = [];
+ROOMS.forEach(r => {
+  const inRoom = (x,y) => r.p.some(q => x>=q[0] && x<=q[2] && y>=q[1] && y<=q[3]);
+  const cand = [];                                          // כל נקודת עמידה בחדר
+  for(const q of r.p)
+    for(let x = q[0]+15; x <= q[2]-15; x += 12)
+      for(let y = q[1]+15; y <= q[3]-15; y += 12)
+        if(canStand(x,y)) cand.push([x, y, clearance(x,y)]);
+  if(cand.length < 4) return;
+  const reuse = pt => {                                     // עמדה קיימת סמוכה, באותו חדר
+    const t = SPOTS.find(o => inRoom(o.x,o.y) && Math.hypot(o.x-pt.x, o.y-pt.y) < 55);
+    if(t) return t;
+    SPOTS.push(pt); return pt;
+  };
+  let door = null, bd = -1;                                 // עמדת הדלת שבתוך החדר
+  for(const sp of SPOTS) if(sp.door && inRoom(sp.x, sp.y)){
+    const c = clearance(sp.x, sp.y);
+    if(c > bd){ bd = c; door = sp; }
+  }
+  if(!door){                                                // חדר בלי דלת (מעבר פתוח)
+    let od = null, bo = 1e9;
+    for(const sp of SPOTS) if(sp.door){
+      let m = 1e9;
+      for(const c of cand){ const d = Math.hypot(c[0]-sp.x, c[1]-sp.y); if(d < m) m = d; }
+      if(m < bo){ bo = m; od = sp; }
+    }
+    if(!od) return;
+    let bp = null, bq = 1e9;                                // הנקודה בחדר הקרובה לפתח
+    for(const c of cand){
+      const d = Math.hypot(c[0]-od.x, c[1]-od.y) - c[2]*0.3;
+      if(d < bq){ bq = d; bp = c; }
+    }
+    door = reuse({x:bp[0], y:bp[1], n:r.n});
+  }
+  let far = null, bs = -1;                                  // הנקודה המיטבית בחדר
+  for(const c of cand){
+    const sc = Math.hypot(c[0]-door.x, c[1]-door.y) + c[2]*0.8;
+    if(sc > bs){ bs = sc; far = {x:c[0], y:c[1], n:r.n}; }
+  }
+  far = reuse(far);
+  if(Math.hypot(far.x-door.x, far.y-door.y) < 95) return;
+  ROOMVIEWS.push({r, lbl:r.n + (r.d ? ' · ' + r.d : ''),
+                  a:{sp:door, lx:far.x,  ly:far.y},         // מהדלת אל תוך החדר
+                  b:{sp:far,  lx:door.x, ly:door.y}});      // מהחדר אל הדלת
+});
+{                                                           // תווית ייחודית לכל חדר
+  const seen = {};
+  for(const v of ROOMVIEWS) seen[v.r.n] = (seen[v.r.n]||0) + 1;
+  const run = {};
+  for(const v of ROOMVIEWS) if(seen[v.r.n] > 1){
+    run[v.r.n] = (run[v.r.n]||0) + 1;
+    v.lbl = v.r.n + ' ' + run[v.r.n] + (v.r.d ? ' · ' + v.r.d : '');
+  }
+}
+
+for(const sp of SPOTS) if(!sp.n){                           // שם לעמדת מעבר
+  for(const r of ROOMS)                                     // קודם: החדר שמכיל אותה
+    for(const q of r.p)
+      if(sp.x >= q[0] && sp.x <= q[2] && sp.y >= q[1] && sp.y <= q[3]) sp.n = r.n;
+  if(sp.n) continue;
+  let bd = 1e9;                                             // בתוך קיר — החדר הקרוב
+  for(const t of SPOTS) if(t.n){
+    const d = Math.hypot(t.x-sp.x, t.y-sp.y);
+    if(d < bd){ bd = d; sp.n = t.n; }
+  }
+}
+
+/* --- קשת בין שתי עמדות רק אם כל הקו ביניהן פנוי מקירות --- */
+function freeAt(x,y,r){
+  if(!onSlab(x,y)) return false;
+  for(const b of BLOCK)
+    if(x > b[0]-r && x < b[2]+r && y > b[1]-r && y < b[3]+r) return false;
+  return true;
+}
+function walkable(a,b){
+  const n = Math.ceil(Math.hypot(b.x-a.x, b.y-a.y)/10);
+  for(let i=0;i<=n;i++){
+    const t = i/n;
+    if(!freeAt(a.x + (b.x-a.x)*t, a.y + (b.y-a.y)*t, 13)) return false;
+  }
+  return true;
+}
+const LINK = SPOTS.map(() => []);
+for(let i=0;i<SPOTS.length;i++)
+  for(let j=i+1;j<SPOTS.length;j++){
+    const d = Math.hypot(SPOTS[i].x-SPOTS[j].x, SPOTS[i].y-SPOTS[j].y);
+    if(d < 26 || d > 620) continue;
+    if(!walkable(SPOTS[i], SPOTS[j])) continue;
+    LINK[i].push(j); LINK[j].push(i);
+  }
+{                                                           // להשליך עמדות מנותקות
+  const seen = new Set([0]), q = [0];
+  while(q.length){ const i = q.pop();
+    for(const j of LINK[i]) if(!seen.has(j)){ seen.add(j); q.push(j); } }
+  if(seen.size < SPOTS.length){
+    const keep = SPOTS.map((_,i) => i).filter(i => seen.has(i));
+    const map  = new Map(keep.map((o,k) => [o,k]));
+    const L2 = keep.map(o => LINK[o].filter(j => map.has(j)).map(j => map.get(j)));
+    const S2 = keep.map(o => SPOTS[o]);
+    SPOTS.length = 0; SPOTS.push(...S2);
+    LINK.length  = 0; LINK.push(...L2);
+  }
+}
+for(const v of ROOMVIEWS){                                  // אינדקסים סופיים
+  v.a.i = SPOTS.indexOf(v.a.sp);
+  v.b.i = SPOTS.indexOf(v.b.sp);
+}
+
+/* --- החצים שמוצגים: רק יעדים רחוקים מספיק כדי להיראות על הרצפה --- */
+const MIN_HOP = 250;
+const SHOW = SPOTS.map((a,i) => {
+  const dist = j => Math.hypot(SPOTS[j].x-a.x, SPOTS[j].y-a.y);
+  const ang  = j => Math.atan2(SPOTS[j].y-a.y, SPOTS[j].x-a.x);
+  const pick = list => {
+    const keep = [];
+    for(const j of list.slice().sort((u,v) => dist(u)-dist(v))){
+      const aj = ang(j);
+      if(keep.some(k => { const d = Math.abs(aj-ang(k));
+                          return Math.min(d, Math.PI*2-d) < 0.42; })) continue;
+      keep.push(j);
+      if(keep.length >= 5) break;
+    }
+    return keep;
+  };
+  const far = LINK[i].filter(j => dist(j) >= MIN_HOP);
+  return pick(far.length ? far : LINK[i]);
+});
+for(let i=0;i<SPOTS.length;i++)                             // תמיד אפשר לחזור
+  for(const j of SHOW[i]) if(!SHOW[j].includes(i)) SHOW[j].push(i);
+{                                                           // כל עמדה שנותרה חייבת להיות ברת-הגעה
+  const seen = new Set([0]), q = [0];
+  while(q.length){ const i = q.pop();
+    for(const j of SHOW[i]) if(!seen.has(j)){ seen.add(j); q.push(j); } }
+  for(let i=0;i<SPOTS.length;i++) if(!seen.has(i))
+    for(const j of LINK[i]) if(seen.has(j)){
+      if(!SHOW[i].includes(j)) SHOW[i].push(j);
+      if(!SHOW[j].includes(i)) SHOW[j].push(i);
+      seen.add(i); q.push(i); break;
+    }
+}
+
+/* --- החצים על הרצפה --- */
+const gHot = new THREE.Group();
+scene.add(gHot);
+const G_ARROW = (() => {
+  const sh = new THREE.Shape();
+  sh.moveTo(0,16); sh.lineTo(13.5,1); sh.lineTo(6.5,1);
+  sh.lineTo(6.5,-11); sh.lineTo(-6.5,-11); sh.lineTo(-6.5,1); sh.lineTo(-13.5,1);
+  sh.closePath();
+  return new THREE.ShapeGeometry(sh).scale(S,S,S).rotateX(-Math.PI/2);
+})();
+const G_DISC  = new THREE.CircleGeometry(24*S, 30).rotateX(-Math.PI/2);
+const M_ARROW = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0.95, depthWrite:false});
+const M_DISC  = new THREE.MeshBasicMaterial({color:0x14161a, transparent:true, opacity:0.26, depthWrite:false});
+
+function buildHots(){
+  gHot.clear();
+  if(!walk || glide) return;
+  const a = SPOTS[cur];
+  for(const j of SHOW[cur]){
+    const b = SPOTS[j];
+    const dx = b.x-a.x, dy = b.y-a.y, L = Math.hypot(dx,dy);
+    const r  = Math.min(L, 300);                            // מרחק נוח לקריאה על הרצפה
+    const g  = new THREE.Group();
+    g.position.set(px(a.x + dx/L*r), 0.016, pz(a.y + dy/L*r));
+    g.rotation.y = Math.atan2(-dx, -dy);
+    const disc  = new THREE.Mesh(G_DISC,  M_DISC);
+    const arrow = new THREE.Mesh(G_ARROW, M_ARROW);
+    arrow.position.y = 0.005;
+    disc.renderOrder = 9; arrow.renderOrder = 10;
+    g.add(disc, arrow);
+    g.userData.spot = j;
+    gHot.add(g);
+  }
+}
+
+/* --- מעבר חלק בין עמדות — תמיד לאורך קו שנבדק כפנוי --- */
+function goTo(j){
+  if(!walk || glide || j === cur) return;
+  const a = SPOTS[cur], b = SPOTS[j];
+  const L = Math.hypot(b.x-a.x, b.y-a.y);
+  let dy = Math.atan2(-(b.x-a.x), -(b.y-a.y)) - walk.yaw;
+  while(dy >  Math.PI) dy -= Math.PI*2;
+  while(dy < -Math.PI) dy += Math.PI*2;
+  glide = {x0:a.x, y0:a.y, x1:b.x, y1:b.y, yaw0:walk.yaw, dyaw:dy, to:j,
+           t:0, d:Math.max(0.7, Math.min(1.8, L/240))};
+  gHot.clear();
+}
+function stepTo(sign){
+  if(!walk || glide) return;
+  const a = SPOTS[cur];
+  const fx = -Math.sin(walk.yaw)*sign, fz = -Math.cos(walk.yaw)*sign;
+  let best = -1, bs = 0.3;
+  for(const j of SHOW[cur]){
+    const b = SPOTS[j], L = Math.hypot(b.x-a.x, b.y-a.y);
+    const dot = ((b.x-a.x)/L)*fx + ((b.y-a.y)/L)*fz;
+    if(dot > bs){ bs = dot; best = j; }
+  }
+  if(best >= 0) goTo(best);
+}
+
+/* --- כניסה ויציאה ממצב פנים --- */
+function nearestSpot(x,y){
+  let bi = 0, bd = 1e9;
+  for(let i=0;i<SPOTS.length;i++){
+    const d = Math.hypot(SPOTS[i].x-x, SPOTS[i].y-y);
+    if(d < bd){ bd = d; bi = i; }
+  }
+  return bi;
+}
+function enterInterior(idx, look, fov){
+  tour = null;
+  controls.enabled = false;                      // בפנים אין סיבוב מסלולי — רק הסתכלות
+  const sp = SPOTS[idx];
+  let yaw = walk ? walk.yaw : Math.PI/2;
+  if(look) yaw = Math.atan2(-(look[0]-sp.x), -(look[1]-sp.y));
+  walk  = {x:sp.x, y:sp.y, yaw, pitch:(walk ? walk.pitch : -0.14)};
+  cur   = idx;
+  glide = null;
+  camera.fov = fov || 64; camera.updateProjectionMatrix();
+  camera.rotation.order = 'YXZ';
+  walkHelp.style.display = 'block';
+  helpBox.style.display  = 'none';
+  bWalk.classList.add('on');
+  setTag(sp.n || '');
+  buildHots();
+}
+function setWalk(on){
+  if(on && !walk){
+    const sx = camera.position.x/S + CX, sy = camera.position.z/S + CY;
+    const inside = camera.position.y < 3 && onSlab(sx, sy);
+    if(inside){
+      const d = new THREE.Vector3(); camera.getWorldDirection(d);
+      enterInterior(nearestSpot(sx, sy));
+      walk.yaw = Math.atan2(-d.x, -d.z);
+      walk.pitch = -0.14;
+    }else{
+      enterInterior(0, [HERO[0].lx, HERO[0].ly], HERO[0].f);
+    }
+  }else if(!on && walk){
+    walk = null; glide = null; gHot.clear();
+    camera.rotation.set(0,0,0);
+    controls.enabled = true;
+    walkHelp.style.display = 'none';
+    helpBox.style.display  = '';
+    setTag('');
+  }
+  bWalk.classList.toggle('on', !!walk);
+}
+bWalk.onclick = () => { if(walk) applyView(V_OBL); else { stopTour(); setWalk(true); } };
+
+addEventListener('keydown', ev => {
+  if(ev.key === 'Escape' && walk){ applyView(V_OBL); return; }
+  if(!walk) return;
+  const k = ev.key.toLowerCase();
+  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) ev.preventDefault();
+  if(!ev.repeat){
+    if(k === 'arrowup'   || k === 'w') stepTo( 1);
+    if(k === 'arrowdown' || k === 's') stepTo(-1);
+  }
+  keys[k] = true;
+});
+addEventListener('keyup', ev => { keys[ev.key.toLowerCase()] = false; });
+addEventListener('blur',  () => { for(const k in keys) keys[k] = false; });
+
+/* --- עכבר: גרירה = הסתכלות בלבד · לחיצה על חץ = מעבר --- */
+const cv = renderer.domElement;
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let drag = false, moved = 0, hot = null;
+
+function pickHot(ev){
+  if(!walk || glide || !gHot.children.length) return null;
+  const r = cv.getBoundingClientRect();
+  ptr.x =  ((ev.clientX - r.left) / r.width)  * 2 - 1;
+  ptr.y = -((ev.clientY - r.top)  / r.height) * 2 + 1;
+  ray.setFromCamera(ptr, camera);
+  const hits = ray.intersectObjects(gHot.children, true);
+  if(!hits.length) return null;
+  let o = hits[0].object;
+  while(o && o.userData.spot === undefined) o = o.parent;
+  return o || null;
+}
+function setHot(o){
+  if(hot === o) return;
+  if(hot) hot.scale.setScalar(1);
+  hot = o;
+  if(hot) hot.scale.setScalar(1.18);
+  cv.style.cursor = hot ? 'pointer' : (walk ? 'grab' : '');
+}
+cv.addEventListener('pointerdown', ev => {
+  if(!walk){ stopTour(); return; }
+  drag = true; moved = 0;
+  cv.setPointerCapture(ev.pointerId);
+  cv.style.cursor = 'grabbing';
+});
+cv.addEventListener('pointermove', ev => {
+  if(!walk) return;
+  if(drag){
+    moved += Math.abs(ev.movementX || 0) + Math.abs(ev.movementY || 0);
+    walk.yaw   -= (ev.movementX || 0) * 0.0032;
+    walk.pitch -= (ev.movementY || 0) * 0.0032;
+    walk.pitch  = Math.max(-1.15, Math.min(1.15, walk.pitch));
+  }else setHot(pickHot(ev));
+});
+const endDrag = ev => {
+  if(walk && drag && moved < 7){
+    const o = pickHot(ev);
+    if(o) goTo(o.userData.spot);
+  }
+  drag = false;
+  cv.style.cursor = walk ? 'grab' : '';
+  setHot(null);
+};
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('wheel', ev => {                        // גלגלת — זום גם בפנים
+  if(!walk) return;                                         // בחוץ OrbitControls מטפל
+  ev.preventDefault();
+  camera.fov = Math.max(26, Math.min(90, camera.fov + Math.sign(ev.deltaY) * 2.6));
+  camera.updateProjectionMatrix();
+}, {passive:false});
+cv.addEventListener('pointercancel', () => { drag = false; setHot(null); });
+
+function stepWalk(dt){
+  if(glide){
+    glide.t += dt;
+    const k = Math.min(1, glide.t / glide.d);
+    const e = k*k*(3-2*k);
+    walk.x   = glide.x0 + (glide.x1-glide.x0)*e;
+    walk.y   = glide.y0 + (glide.y1-glide.y0)*e;
+    walk.yaw = glide.yaw0 + glide.dyaw*e;
+    if(k >= 1){ cur = glide.to; glide = null; setTag(SPOTS[cur].n || ''); buildHots(); }
+  }else{
+    let r = 0;
+    if(keys.arrowright || keys.d) r += 1;
+    if(keys.arrowleft  || keys.a) r -= 1;
+    if(r) walk.yaw -= r * 1.7 * dt;
+  }
+  camera.position.set(px(walk.x), EYE, pz(walk.y));
+  camera.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ');
+}
+
+/* ---------- שתי עמדות צפייה לכל חדר ---------- */
+const selRooms = document.getElementById('bRooms');
+let rvAt = -1, rvSide = 0;
+ROOMVIEWS.forEach((v, k) => {
+  if(v.a.i < 0 || v.b.i < 0) return;
+  const o = document.createElement('option');
+  o.value = k; o.textContent = v.lbl;
+  selRooms.appendChild(o);
+});
+function showRoomView(k, side){
+  const v = ROOMVIEWS[k]; if(!v) return;
+  const w = side ? v.b : v.a;
+  if(w.i < 0) return;
+  rvAt = k; rvSide = side;
+  stopTour();
+  enterInterior(w.i, [w.lx, w.ly], 62);
+  selRooms.value = String(k);
+}
+selRooms.onchange = () => { if(selRooms.value !== '') showRoomView(+selRooms.value, 0); };
+document.getElementById('bFlip').onclick = () => {
+  if(rvAt < 0){ if(selRooms.options.length > 1) showRoomView(+selRooms.options[1].value, 0); return; }
+  showRoomView(rvAt, rvSide ? 0 : 1);
+};
+
+/* ====================== סיור 30 שניות בכל החדרים ====================== */
+const tagEl = document.getElementById('roomTag');
+function setTag(txt){
+  if(!txt){ tagEl.style.opacity = 0; return; }
+  if(tagEl.firstChild.textContent !== txt) tagEl.firstChild.textContent = txt;
+  tagEl.style.opacity = 1;
+}
+// p = מיקום המצלמה · t = נקודת המבט · n = שם החדר · d = משקל הזמן
+const ROUTE = [
+  {p:[1120, 566], t:[ 900, 610], n:'כניסה',              d:2.4},
+  {p:[1000, 620], t:[ 820, 760], n:'כניסה',              d:2.4},
+  {p:[ 900, 700], t:[ 800, 880], n:'סלון · פינת אוכל',   d:2.6},
+  {p:[ 880, 860], t:[1180, 980], n:'סלון · פינת אוכל',   d:2.4},
+  {p:[1080, 950], t:[1280, 780], n:'סלון · פינת ישיבה',  d:2.6},
+  {p:[1160,1060], t:[1160,1420], n:'סלון · פינת ישיבה',  d:2.2},
+  {p:[1150,1270], t:[ 820,1440], n:'מרפסת 1',            d:2.6},
+  {p:[ 960,1200], t:[ 800,1400], n:'מטבח',               d:2.4},
+  {p:[ 880,1280], t:[ 740,1320], n:'מטבח',               d:2.4},
+  {p:[ 860,1120], t:[ 700, 900], n:'מסדרון',             d:2.6},
+  {p:[ 650, 980], t:[ 640,1340], n:'מסדרון',             d:2.4},
+  {p:[ 600,1240], t:[ 500,1420], n:'ח. שינה 4',          d:2.4},
+  {p:[ 520,1300], t:[ 470,1450], n:'ח. שינה 4',          d:2.2},
+  {p:[ 560,1000], t:[ 300, 980], n:'ח. שינה 3',          d:2.6},
+  {p:[ 380, 990], t:[ 300,1100], n:'ח. שינה 3',          d:2.2},
+  {p:[ 520, 520], t:[ 300, 480], n:'ח. שינה 2',          d:2.8},
+  {p:[ 350, 470], t:[ 220, 440], n:'ח. שינה 2',          d:2.2},
+  {p:[ 300, 180], t:[ 120, 200], n:'ח. שינה / ממ״ד',     d:2.8},
+  {p:[ 180, 170], t:[  60, 260], n:'ח. שינה / ממ״ד',     d:2.2}
+];
+const WP = w => ({
+  p:new THREE.Vector3(px(w.p[0]), EYE, pz(w.p[1])),
+  t:new THREE.Vector3(px(w.t[0]), EYE - 0.10, pz(w.t[1])),
+  f:62
+});
+function roomTour(){
+  setWalk(false);
+  const pts = ROUTE.map(WP);
+  const raw = ROUTE.slice(1).reduce((a,w) => a + w.d, 0);
+  const k = 30 / raw;                                   // בדיוק 30 שניות
+  const legs = [];
+  for(let i=1;i<ROUTE.length;i++)
+    legs.push({a:pts[i-1], b:pts[i], d:ROUTE[i].d * k, n:ROUTE[i].n});
+  applyViewRaw(pts[0]);
+  controls.enabled = false;
+  tour = {i:0, t:0, legs, lin:true};
+}
+function applyViewRaw(v){
+  camera.up.set(0,1,0);
+  camera.rotation.set(0,0,0);
+  camera.position.copy(v.p);
+  controls.target.copy(v.t);
+  camera.fov = v.f; camera.updateProjectionMatrix();
+  camera.lookAt(controls.target);
+}
+document.getElementById('bTour').onclick = roomTour;
+
+/* ---------- מיזוג גאומטריה לפי חומר — מאות קריאות ציור לכמה עשרות ---------- */
+function mergeGroup(g){
+  g.updateMatrixWorld(true);
+  const buckets = new Map(), meshes = [];
+  g.traverse(o => { if(o.isMesh) meshes.push(o); });
+  if(!meshes.length) return 0;
+  for(const o of meshes){
+    const k = o.material.uuid;
+    if(!buckets.has(k)) buckets.set(k, {mat:o.material, geos:[]});
+    const geo = o.geometry.clone();
+    geo.applyMatrix4(o.matrixWorld);
+    buckets.get(k).geos.push(geo);
+  }
+  g.clear();
+  for(const {mat, geos} of buckets.values()){
+    const mg = mergeGeometries(geos, false);
+    geos.forEach(x => x.dispose());
+    if(!mg) continue;
+    const m = new THREE.Mesh(mg, mat);
+    m.castShadow = true; m.receiveShadow = true;
+    m.frustumCulled = false;
+    g.add(m);
+  }
+  return buckets.size;
+}
+const drawCalls = mergeGroup(gFurn) + mergeGroup(gWalls) + mergeGroup(gLow) + mergeGroup(gFloors)
+                + mergeGroup(gGlaze) + mergeGroup(gShutUp) + mergeGroup(gShut10) + mergeGroup(gShutDn);
+for(const g of [gGlaze, gFurn, gWalls, gLow])
+  g.traverse(o => { if(o.isMesh && o.material.transparent) o.castShadow = false; });
+
+window.__apt = {gFurn, gWalls, gLow, gLabels, gLamps, WALLS, ROOMS, H_WALL, T_DOOR,
+                THREE, camera, controls, px, pz, S, renderer, scene, drawCalls, setNight, playTour,
+                roomTour, setWalk, BLOCK, canStand, CX, CY,
+                V_SALON, V_SIT, V_KIT, V_TOP, V_OBL, applyView, shoot,
+                SPOTS, LINK, SHOW, HERO, ROOMVIEWS, showRoomView,
+                enterInterior, goTo, walkable, nearestSpot};
+document.getElementById('loading').remove();
+playTour();
+
+const clock = new THREE.Clock();
+const ease = k => k < 0.5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2;
+(function loop(){
+  requestAnimationFrame(loop);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if(tour){
+    const leg = tour.legs[tour.i], last = tour.legs.length - 1;
+    tour.t += dt;
+    const k = Math.min(1, tour.t / leg.d);
+    // סיור החדרים זורם ברצף; רק הקטע הראשון והאחרון מתרככים
+    const e = tour.lin ? ((tour.i === 0 || tour.i === last) ? k*k*(3-2*k) : k) : ease(k);
+    camera.position.lerpVectors(leg.a.p, leg.b.p, e);
+    controls.target.lerpVectors(leg.a.t, leg.b.t, e);
+    const fv = (leg.a.f||42) + ((leg.b.f||42) - (leg.a.f||42)) * e;
+    if(Math.abs(camera.fov - fv) > 0.01){ camera.fov = fv; camera.updateProjectionMatrix(); }
+    camera.lookAt(controls.target);
+    setTag(leg.n || '');
+    if(tour.t >= leg.d){
+      tour.t = 0; tour.i++;
+      if(tour.i >= tour.legs.length){
+      const lb = leg.b; tour = null;
+      enterInterior(nearestSpot(lb.p.x/S + CX, lb.p.z/S + CY),
+                    [lb.t.x/S + CX, lb.t.z/S + CY], lb.f);
+    }
+    }
+  }else if(walk){
+    stepWalk(dt);
+  }else{
+    controls.update();
+  }
+  // התוויות מפריעות מבפנים — מופיעות רק מלמעל
+  gLabels.visible = labelsOn && camera.position.y > 3.4;
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>
