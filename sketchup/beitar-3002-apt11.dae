@@ -1,0 +1,1250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+ <asset>
+  <contributor><authoring_tool>apt11 make_dae.py</authoring_tool></contributor>
+  <unit name="meter" meter="1"/>
+  <up_axis>Z_UP</up_axis>
+ </asset>
+ <library_effects>
+  <effect id="mat0-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.870588 0.858824 0.831373 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat1-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.917647 0.909804 0.890196 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat2-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.823529 0.811765 0.784314 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat3-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.658824 0.658824 0.647059 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat4-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.588235 0.745098 0.803922 0.35</color></diffuse><transparency><float>0.35</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat5-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.909804 0.862745 0.784314 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat6-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.811765 0.862745 0.878431 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat7-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.823529 0.807843 0.776471 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat8-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.870588 0.854902 0.823529 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat9-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.909804 0.862745 0.784314 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat10-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.870588 0.854902 0.823529 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat11-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.811765 0.862745 0.878431 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat12-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.811765 0.862745 0.878431 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat13-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.811765 0.862745 0.878431 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat14-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.909804 0.862745 0.784314 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat15-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.909804 0.862745 0.784314 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat16-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.901961 0.839216 0.741176 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat17-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.901961 0.839216 0.741176 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat18-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.811765 0.796078 0.760784 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+  <effect id="mat19-fx"><profile_COMMON><technique sid="t"><lambert><diffuse><color>0.811765 0.796078 0.760784 1</color></diffuse><transparency><float>1</float></transparency></lambert></technique></profile_COMMON></effect>
+ </library_effects>
+ <library_materials>
+  <material id="mat0" name="קיר חוץ"><instance_effect url="#mat0-fx"/></material>
+  <material id="mat1" name="מחיצת גבס"><instance_effect url="#mat1-fx"/></material>
+  <material id="mat2" name="מעקה"><instance_effect url="#mat2-fx"/></material>
+  <material id="mat3" name="בטון"><instance_effect url="#mat3-fx"/></material>
+  <material id="mat4" name="זכוכית"><instance_effect url="#mat4-fx"/></material>
+  <material id="mat5" name="ריצוף · ח. שינה / ממ”ד"><instance_effect url="#mat5-fx"/></material>
+  <material id="mat6" name="ריצוף · ח. רחצה"><instance_effect url="#mat6-fx"/></material>
+  <material id="mat7" name="ריצוף · מחסן דירתי"><instance_effect url="#mat7-fx"/></material>
+  <material id="mat8" name="ריצוף · מבואה"><instance_effect url="#mat8-fx"/></material>
+  <material id="mat9" name="ריצוף · ח. שינה 2"><instance_effect url="#mat9-fx"/></material>
+  <material id="mat10" name="ריצוף · מסדרון"><instance_effect url="#mat10-fx"/></material>
+  <material id="mat11" name="ריצוף · שירותים"><instance_effect url="#mat11-fx"/></material>
+  <material id="mat12" name="ריצוף · מ. שרות"><instance_effect url="#mat12-fx"/></material>
+  <material id="mat13" name="ריצוף · ח. רחצה ראשית"><instance_effect url="#mat13-fx"/></material>
+  <material id="mat14" name="ריצוף · ח. שינה 3"><instance_effect url="#mat14-fx"/></material>
+  <material id="mat15" name="ריצוף · ח. שינה 4"><instance_effect url="#mat15-fx"/></material>
+  <material id="mat16" name="ריצוף · מטבח"><instance_effect url="#mat16-fx"/></material>
+  <material id="mat17" name="ריצוף · סלון"><instance_effect url="#mat17-fx"/></material>
+  <material id="mat18" name="ריצוף · מרפסת 1"><instance_effect url="#mat18-fx"/></material>
+  <material id="mat19" name="ריצוף · מרפסת 2"><instance_effect url="#mat19-fx"/></material>
+ </library_materials>
+ <library_geometries>
+  <geometry id="geo0" name="רצפה">
+   <mesh>
+    <source id="geo0-pos">
+     <float_array id="geo0-pos-a" count="240">0.04 13.17 -0.25 9.39 13.17 -0.25 9.39 16.58 -0.25 0.04 16.58 -0.25 0.04 13.17 0 9.39 13.17 0 9.39 16.58 0 0.04 16.58 0 1.89 11.51 -0.25 9.39 11.51 -0.25 9.39 13.17 -0.25 1.89 13.17 -0.25 1.89 11.51 0 9.39 11.51 0 9.39 13.17 0 1.89 13.17 0 9.39 11.51 -0.25 12.33 11.51 -0.25 12.33 11.78 -0.25 9.39 11.78 -0.25 9.39 11.51 0 12.33 11.51 0 12.33 11.78 0 9.39 11.78 0 1.89 9.68 -0.25 11.79 9.68 -0.25 11.79 11.51 -0.25 1.89 11.51 -0.25 1.89 9.68 0 11.79 9.68 0 11.79 11.51 0 1.89 11.51 0 1.89 4.98 -0.25 13.04 4.98 -0.25 13.04 9.68 -0.25 1.89 9.68 -0.25 1.89 4.98 0 13.04 4.98 0 13.04 9.68 0 1.89 9.68 0 3.87 1.58 -0.25 10.23 1.58 -0.25 10.23 4.98 -0.25 3.87 4.98 -0.25 3.87 1.58 0 10.23 1.58 0 10.23 4.98 0 3.87 4.98 0 0 6.43 -0.25 1.89 6.43 -0.25 1.89 13.17 -0.25 0 13.17 -0.25 0 6.43 0 1.89 6.43 0 1.89 13.17 0 0 13.17 0 2.16 0 -0.25 3.87 0 -0.25 3.87 4.98 -0.25 2.16 4.98 -0.25 2.16 0 0 3.87 0 0 3.87 4.98 0 2.16 4.98 0 10.23 0 -0.25 12.92 0 -0.25 12.92 4.98 -0.25 10.23 4.98 -0.25 10.23 0 0 12.92 0 0 12.92 4.98 0 10.23 4.98 0 3.87 0 -0.25 10.23 0 -0.25 10.23 1.58 -0.25 3.87 1.58 -0.25 3.87 0 0 10.23 0 0 10.23 1.58 0 3.87 1.58 0</float_array>
+     <technique_common><accessor source="#geo0-pos-a" count="80" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo0-nrm">
+     <float_array id="geo0-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo0-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo0-vtx"><input semantic="POSITION" source="#geo0-pos"/></vertices>
+    <triangles count="120" material="mat3-sym">
+     <input semantic="VERTEX" source="#geo0-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo0-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5 24 0 27 0 26 0 24 0 26 0 25 0 28 1 29 1 30 1 28 1 30 1 31 1 24 2 25 2 29 2 24 2 29 2 28 2 25 3 26 3 30 3 25 3 30 3 29 3 26 4 27 4 31 4 26 4 31 4 30 4 27 5 24 5 28 5 27 5 28 5 31 5 32 0 35 0 34 0 32 0 34 0 33 0 36 1 37 1 38 1 36 1 38 1 39 1 32 2 33 2 37 2 32 2 37 2 36 2 33 3 34 3 38 3 33 3 38 3 37 3 34 4 35 4 39 4 34 4 39 4 38 4 35 5 32 5 36 5 35 5 36 5 39 5 40 0 43 0 42 0 40 0 42 0 41 0 44 1 45 1 46 1 44 1 46 1 47 1 40 2 41 2 45 2 40 2 45 2 44 2 41 3 42 3 46 3 41 3 46 3 45 3 42 4 43 4 47 4 42 4 47 4 46 4 43 5 40 5 44 5 43 5 44 5 47 5 48 0 51 0 50 0 48 0 50 0 49 0 52 1 53 1 54 1 52 1 54 1 55 1 48 2 49 2 53 2 48 2 53 2 52 2 49 3 50 3 54 3 49 3 54 3 53 3 50 4 51 4 55 4 50 4 55 4 54 4 51 5 48 5 52 5 51 5 52 5 55 5 56 0 59 0 58 0 56 0 58 0 57 0 60 1 61 1 62 1 60 1 62 1 63 1 56 2 57 2 61 2 56 2 61 2 60 2 57 3 58 3 62 3 57 3 62 3 61 3 58 4 59 4 63 4 58 4 63 4 62 4 59 5 56 5 60 5 59 5 60 5 63 5 64 0 67 0 66 0 64 0 66 0 65 0 68 1 69 1 70 1 68 1 70 1 71 1 64 2 65 2 69 2 64 2 69 2 68 2 65 3 66 3 70 3 65 3 70 3 69 3 66 4 67 4 71 4 66 4 71 4 70 4 67 5 64 5 68 5 67 5 68 5 71 5 72 0 75 0 74 0 72 0 74 0 73 0 76 1 77 1 78 1 76 1 78 1 79 1 72 2 73 2 77 2 72 2 77 2 76 2 73 3 74 3 78 3 73 3 78 3 77 3 74 4 75 4 79 4 74 4 79 4 78 4 75 5 72 5 76 5 75 5 76 5 79 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo1" name="ממ”ד – מערב">
+   <mesh>
+    <source id="geo1-pos">
+     <float_array id="geo1-pos-a" count="24">0.04 13.59 0 0.16 13.59 0 0.16 16.58 0 0.04 16.58 0 0.04 13.59 2.7 0.16 13.59 2.7 0.16 16.58 2.7 0.04 16.58 2.7</float_array>
+     <technique_common><accessor source="#geo1-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo1-nrm">
+     <float_array id="geo1-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo1-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo1-vtx"><input semantic="POSITION" source="#geo1-pos"/></vertices>
+    <triangles count="12" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo1-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo1-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo2" name="ממ”ד – צפון">
+   <mesh>
+    <source id="geo2-pos">
+     <float_array id="geo2-pos-a" count="24">0.16 16.38 0 3.77 16.38 0 3.77 16.58 0 0.16 16.58 0 0.16 16.38 2.7 3.77 16.38 2.7 3.77 16.58 2.7 0.16 16.58 2.7</float_array>
+     <technique_common><accessor source="#geo2-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo2-nrm">
+     <float_array id="geo2-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo2-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo2-vtx"><input semantic="POSITION" source="#geo2-pos"/></vertices>
+    <triangles count="12" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo2-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo2-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo3" name="ממ”ד – דלת">
+   <mesh>
+    <source id="geo3-pos">
+     <float_array id="geo3-pos-a" count="72">3.77 14.45 0 3.97 14.45 0 3.97 16.58 0 3.77 16.58 0 3.77 14.45 2.7 3.97 14.45 2.7 3.97 16.58 2.7 3.77 16.58 2.7 3.77 13.62 2.1 3.97 13.62 2.1 3.97 14.45 2.1 3.77 14.45 2.1 3.77 13.62 2.7 3.97 13.62 2.7 3.97 14.45 2.7 3.77 14.45 2.7 3.77 13.24 0 3.97 13.24 0 3.97 13.62 0 3.77 13.62 0 3.77 13.24 2.7 3.97 13.24 2.7 3.97 13.62 2.7 3.77 13.62 2.7</float_array>
+     <technique_common><accessor source="#geo3-pos-a" count="24" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo3-nrm">
+     <float_array id="geo3-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo3-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo3-vtx"><input semantic="POSITION" source="#geo3-pos"/></vertices>
+    <triangles count="36" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo3-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo3-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo4" name="דופן צפונית">
+   <mesh>
+    <source id="geo4-pos">
+     <float_array id="geo4-pos-a" count="24">3.97 16.4 0 9.12 16.4 0 9.12 16.58 0 3.97 16.58 0 3.97 16.4 2.7 9.12 16.4 2.7 9.12 16.58 2.7 3.97 16.58 2.7</float_array>
+     <technique_common><accessor source="#geo4-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo4-nrm">
+     <float_array id="geo4-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo4-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo4-vtx"><input semantic="POSITION" source="#geo4-pos"/></vertices>
+    <triangles count="12" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo4-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo4-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo5" name="מחסן – מזרח">
+   <mesh>
+    <source id="geo5-pos">
+     <float_array id="geo5-pos-a" count="24">9.12 11.51 0 9.39 11.51 0 9.39 16.58 0 9.12 16.58 0 9.12 11.51 2.7 9.39 11.51 2.7 9.39 16.58 2.7 9.12 16.58 2.7</float_array>
+     <technique_common><accessor source="#geo5-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo5-nrm">
+     <float_array id="geo5-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo5-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo5-vtx"><input semantic="POSITION" source="#geo5-pos"/></vertices>
+    <triangles count="12" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo5-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo5-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo6" name="ממ”ד – חלון">
+   <mesh>
+    <source id="geo6-pos">
+     <float_array id="geo6-pos-a" count="96">0.04 13.17 0 0.49 13.17 0 0.49 13.59 0 0.04 13.59 0 0.04 13.17 2.7 0.49 13.17 2.7 0.49 13.59 2.7 0.04 13.59 2.7 0.49 13.17 0 1.49 13.17 0 1.49 13.59 0 0.49 13.59 0 0.49 13.17 1 1.49 13.17 1 1.49 13.59 1 0.49 13.59 1 0.49 13.17 2 1.49 13.17 2 1.49 13.59 2 0.49 13.59 2 0.49 13.17 2.7 1.49 13.17 2.7 1.49 13.59 2.7 0.49 13.59 2.7 1.49 13.17 0 2.1 13.17 0 2.1 13.59 0 1.49 13.59 0 1.49 13.17 2.7 2.1 13.17 2.7 2.1 13.59 2.7 1.49 13.59 2.7</float_array>
+     <technique_common><accessor source="#geo6-pos-a" count="32" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo6-nrm">
+     <float_array id="geo6-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo6-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo6-vtx"><input semantic="POSITION" source="#geo6-pos"/></vertices>
+    <triangles count="48" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo6-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo6-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5 24 0 27 0 26 0 24 0 26 0 25 0 28 1 29 1 30 1 28 1 30 1 31 1 24 2 25 2 29 2 24 2 29 2 28 2 25 3 26 3 30 3 25 3 30 3 29 3 26 4 27 4 31 4 26 4 31 4 30 4 27 5 24 5 28 5 27 5 28 5 31 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo7" name="ממ”ד – דרום">
+   <mesh>
+    <source id="geo7-pos">
+     <float_array id="geo7-pos-a" count="24">2.1 13.24 0 3.77 13.24 0 3.77 13.59 0 2.1 13.59 0 2.1 13.24 2.7 3.77 13.24 2.7 3.77 13.59 2.7 2.1 13.59 2.7</float_array>
+     <technique_common><accessor source="#geo7-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo7-nrm">
+     <float_array id="geo7-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo7-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo7-vtx"><input semantic="POSITION" source="#geo7-pos"/></vertices>
+    <triangles count="12" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo7-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo7-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo8" name="דופן מערבית">
+   <mesh>
+    <source id="geo8-pos">
+     <float_array id="geo8-pos-a" count="144">1.89 12.55 0 2.22 12.55 0 2.22 13.24 0 1.89 13.24 0 1.89 12.55 2.7 2.22 12.55 2.7 2.22 13.24 2.7 1.89 13.24 2.7 1.89 11.65 2.3 2.22 11.65 2.3 2.22 12.55 2.3 1.89 12.55 2.3 1.89 11.65 2.7 2.22 11.65 2.7 2.22 12.55 2.7 1.89 12.55 2.7 1.89 9.94 0 2.22 9.94 0 2.22 11.65 0 1.89 11.65 0 1.89 9.94 2.7 2.22 9.94 2.7 2.22 11.65 2.7 1.89 11.65 2.7 1.89 9.08 0 2.22 9.08 0 2.22 9.94 0 1.89 9.94 0 1.89 9.08 0.9 2.22 9.08 0.9 2.22 9.94 0.9 1.89 9.94 0.9 1.89 9.08 2.2 2.22 9.08 2.2 2.22 9.94 2.2 1.89 9.94 2.2 1.89 9.08 2.7 2.22 9.08 2.7 2.22 9.94 2.7 1.89 9.94 2.7 1.89 4.98 0 2.22 4.98 0 2.22 9.08 0 1.89 9.08 0 1.89 4.98 2.7 2.22 4.98 2.7 2.22 9.08 2.7 1.89 9.08 2.7</float_array>
+     <technique_common><accessor source="#geo8-pos-a" count="48" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo8-nrm">
+     <float_array id="geo8-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo8-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo8-vtx"><input semantic="POSITION" source="#geo8-pos"/></vertices>
+    <triangles count="72" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo8-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo8-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5 24 0 27 0 26 0 24 0 26 0 25 0 28 1 29 1 30 1 28 1 30 1 31 1 24 2 25 2 29 2 24 2 29 2 28 2 25 3 26 3 30 3 25 3 30 3 29 3 26 4 27 4 31 4 26 4 31 4 30 4 27 5 24 5 28 5 27 5 28 5 31 5 32 0 35 0 34 0 32 0 34 0 33 0 36 1 37 1 38 1 36 1 38 1 39 1 32 2 33 2 37 2 32 2 37 2 36 2 33 3 34 3 38 3 33 3 38 3 37 3 34 4 35 4 39 4 34 4 39 4 38 4 35 5 32 5 36 5 35 5 36 5 39 5 40 0 43 0 42 0 40 0 42 0 41 0 44 1 45 1 46 1 44 1 46 1 47 1 40 2 41 2 45 2 40 2 45 2 44 2 41 3 42 3 46 3 41 3 46 3 45 3 42 4 43 4 47 4 42 4 47 4 46 4 43 5 40 5 44 5 43 5 44 5 47 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo9" name="סלון – צפון">
+   <mesh>
+    <source id="geo9-pos">
+     <float_array id="geo9-pos-a" count="24">9.39 11.58 0 12.33 11.58 0 12.33 11.78 0 9.39 11.78 0 9.39 11.58 2.7 12.33 11.58 2.7 12.33 11.78 2.7 9.39 11.78 2.7</float_array>
+     <technique_common><accessor source="#geo9-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo9-nrm">
+     <float_array id="geo9-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo9-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo9-vtx"><input semantic="POSITION" source="#geo9-pos"/></vertices>
+    <triangles count="12" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo9-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo9-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo10" name="דלת כניסה">
+   <mesh>
+    <source id="geo10-pos">
+     <float_array id="geo10-pos-a" count="72">11.54 11.43 0 11.79 11.43 0 11.79 11.58 0 11.54 11.58 0 11.54 11.43 2.7 11.79 11.43 2.7 11.79 11.58 2.7 11.54 11.58 2.7 11.54 10.42 2.1 11.79 10.42 2.1 11.79 11.43 2.1 11.54 11.43 2.1 11.54 10.42 2.7 11.79 10.42 2.7 11.79 11.43 2.7 11.54 11.43 2.7 11.54 9.68 0 11.79 9.68 0 11.79 10.42 0 11.54 10.42 0 11.54 9.68 2.7 11.79 9.68 2.7 11.79 10.42 2.7 11.54 10.42 2.7</float_array>
+     <technique_common><accessor source="#geo10-pos-a" count="24" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo10-nrm">
+     <float_array id="geo10-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo10-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo10-vtx"><input semantic="POSITION" source="#geo10-pos"/></vertices>
+    <triangles count="36" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo10-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo10-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo11" name="כניסה – צפון">
+   <mesh>
+    <source id="geo11-pos">
+     <float_array id="geo11-pos-a" count="24">11.79 9.68 0 13.04 9.68 0 13.04 9.88 0 11.79 9.88 0 11.79 9.68 2.7 13.04 9.68 2.7 13.04 9.88 2.7 11.79 9.88 2.7</float_array>
+     <technique_common><accessor source="#geo11-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo11-nrm">
+     <float_array id="geo11-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo11-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo11-vtx"><input semantic="POSITION" source="#geo11-pos"/></vertices>
+    <triangles count="12" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo11-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo11-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo12" name="סלון – מזרח">
+   <mesh>
+    <source id="geo12-pos">
+     <float_array id="geo12-pos-a" count="24">12.92 5.31 0 13.04 5.31 0 13.04 9.68 0 12.92 9.68 0 12.92 5.31 2.7 13.04 5.31 2.7 13.04 9.68 2.7 12.92 9.68 2.7</float_array>
+     <technique_common><accessor source="#geo12-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo12-nrm">
+     <float_array id="geo12-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo12-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo12-vtx"><input semantic="POSITION" source="#geo12-pos"/></vertices>
+    <triangles count="12" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo12-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo12-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo13" name="ח. שינה 3 – חלון">
+   <mesh>
+    <source id="geo13-pos">
+     <float_array id="geo13-pos-a" count="96">2.22 4.98 0 2.46 4.98 0 2.46 5.31 0 2.22 5.31 0 2.22 4.98 2.7 2.46 4.98 2.7 2.46 5.31 2.7 2.22 5.31 2.7 2.46 4.98 0 3.66 4.98 0 3.66 5.31 0 2.46 5.31 0 2.46 4.98 0.9 3.66 4.98 0.9 3.66 5.31 0.9 2.46 5.31 0.9 2.46 4.98 2.2 3.66 4.98 2.2 3.66 5.31 2.2 2.46 5.31 2.2 2.46 4.98 2.7 3.66 4.98 2.7 3.66 5.31 2.7 2.46 5.31 2.7 3.66 4.98 0 4.2 4.98 0 4.2 5.31 0 3.66 5.31 0 3.66 4.98 2.7 4.2 4.98 2.7 4.2 5.31 2.7 3.66 5.31 2.7</float_array>
+     <technique_common><accessor source="#geo13-pos-a" count="32" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo13-nrm">
+     <float_array id="geo13-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo13-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo13-vtx"><input semantic="POSITION" source="#geo13-pos"/></vertices>
+    <triangles count="48" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo13-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo13-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5 24 0 27 0 26 0 24 0 26 0 25 0 28 1 29 1 30 1 28 1 30 1 31 1 24 2 25 2 29 2 24 2 29 2 28 2 25 3 26 3 30 3 25 3 30 3 29 3 26 4 27 4 31 4 26 4 31 4 30 4 27 5 24 5 28 5 27 5 28 5 31 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo14" name="סלון – ויטרינה">
+   <mesh>
+    <source id="geo14-pos">
+     <float_array id="geo14-pos-a" count="72">9.9 4.98 0 10.45 4.98 0 10.45 5.31 0 9.9 5.31 0 9.9 4.98 2.7 10.45 4.98 2.7 10.45 5.31 2.7 9.9 5.31 2.7 10.45 4.98 2.3 12.66 4.98 2.3 12.66 5.31 2.3 10.45 5.31 2.3 10.45 4.98 2.7 12.66 4.98 2.7 12.66 5.31 2.7 10.45 5.31 2.7 12.66 4.98 0 12.92 4.98 0 12.92 5.31 0 12.66 5.31 0 12.66 4.98 2.7 12.92 4.98 2.7 12.92 5.31 2.7 12.66 5.31 2.7</float_array>
+     <technique_common><accessor source="#geo14-pos-a" count="24" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo14-nrm">
+     <float_array id="geo14-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo14-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo14-vtx"><input semantic="POSITION" source="#geo14-pos"/></vertices>
+    <triangles count="36" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo14-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo14-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo15" name="ח. שינה 4 – מערב">
+   <mesh>
+    <source id="geo15-pos">
+     <float_array id="geo15-pos-a" count="24">3.87 1.58 0 4.2 1.58 0 4.2 5.14 0 3.87 5.14 0 3.87 1.58 2.7 4.2 1.58 2.7 4.2 5.14 2.7 3.87 5.14 2.7</float_array>
+     <technique_common><accessor source="#geo15-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo15-nrm">
+     <float_array id="geo15-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo15-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo15-vtx"><input semantic="POSITION" source="#geo15-pos"/></vertices>
+    <triangles count="12" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo15-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo15-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo16" name="מטבח – מזרח">
+   <mesh>
+    <source id="geo16-pos">
+     <float_array id="geo16-pos-a" count="24">9.9 1.58 0 10.23 1.58 0 10.23 4.98 0 9.9 4.98 0 9.9 1.58 2.7 10.23 1.58 2.7 10.23 4.98 2.7 9.9 4.98 2.7</float_array>
+     <technique_common><accessor source="#geo16-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo16-nrm">
+     <float_array id="geo16-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo16-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo16-vtx"><input semantic="POSITION" source="#geo16-pos"/></vertices>
+    <triangles count="12" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo16-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo16-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo17" name="דופן דרומית">
+   <mesh>
+    <source id="geo17-pos">
+     <float_array id="geo17-pos-a" count="168">4.2 1.58 0 4.35 1.58 0 4.35 1.91 0 4.2 1.91 0 4.2 1.58 2.7 4.35 1.58 2.7 4.35 1.91 2.7 4.2 1.91 2.7 4.35 1.58 0 5.54 1.58 0 5.54 1.91 0 4.35 1.91 0 4.35 1.58 0.9 5.54 1.58 0.9 5.54 1.91 0.9 4.35 1.91 0.9 4.35 1.58 2.2 5.54 1.58 2.2 5.54 1.91 2.2 4.35 1.91 2.2 4.35 1.58 2.7 5.54 1.58 2.7 5.54 1.91 2.7 4.35 1.91 2.7 5.54 1.58 0 8.02 1.58 0 8.02 1.91 0 5.54 1.91 0 5.54 1.58 2.7 8.02 1.58 2.7 8.02 1.91 2.7 5.54 1.91 2.7 8.02 1.58 0 9.22 1.58 0 9.22 1.91 0 8.02 1.91 0 8.02 1.58 0.9 9.22 1.58 0.9 9.22 1.91 0.9 8.02 1.91 0.9 8.02 1.58 2.2 9.22 1.58 2.2 9.22 1.91 2.2 8.02 1.91 2.2 8.02 1.58 2.7 9.22 1.58 2.7 9.22 1.91 2.7 8.02 1.91 2.7 9.22 1.58 0 10.23 1.58 0 10.23 1.91 0 9.22 1.91 0 9.22 1.58 2.7 10.23 1.58 2.7 10.23 1.91 2.7 9.22 1.91 2.7</float_array>
+     <technique_common><accessor source="#geo17-pos-a" count="56" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo17-nrm">
+     <float_array id="geo17-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo17-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo17-vtx"><input semantic="POSITION" source="#geo17-pos"/></vertices>
+    <triangles count="84" material="mat0-sym">
+     <input semantic="VERTEX" source="#geo17-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo17-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5 24 0 27 0 26 0 24 0 26 0 25 0 28 1 29 1 30 1 28 1 30 1 31 1 24 2 25 2 29 2 24 2 29 2 28 2 25 3 26 3 30 3 25 3 30 3 29 3 26 4 27 4 31 4 26 4 31 4 30 4 27 5 24 5 28 5 27 5 28 5 31 5 32 0 35 0 34 0 32 0 34 0 33 0 36 1 37 1 38 1 36 1 38 1 39 1 32 2 33 2 37 2 32 2 37 2 36 2 33 3 34 3 38 3 33 3 38 3 37 3 34 4 35 4 39 4 34 4 39 4 38 4 35 5 32 5 36 5 35 5 36 5 39 5 40 0 43 0 42 0 40 0 42 0 41 0 44 1 45 1 46 1 44 1 46 1 47 1 40 2 41 2 45 2 40 2 45 2 44 2 41 3 42 3 46 3 41 3 46 3 45 3 42 4 43 4 47 4 42 4 47 4 46 4 43 5 40 5 44 5 43 5 44 5 47 5 48 0 51 0 50 0 48 0 50 0 49 0 52 1 53 1 54 1 52 1 54 1 55 1 48 2 49 2 53 2 48 2 53 2 52 2 49 3 50 3 54 3 49 3 54 3 53 3 50 4 51 4 55 4 50 4 55 4 54 4 51 5 48 5 52 5 51 5 52 5 55 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo18" name="ח. רחצה צפונית – מזרח">
+   <mesh>
+    <source id="geo18-pos">
+     <float_array id="geo18-pos-a" count="24">5.77 14.74 0 5.87 14.74 0 5.87 16.4 0 5.77 16.4 0 5.77 14.74 2.7 5.87 14.74 2.7 5.87 16.4 2.7 5.77 16.4 2.7</float_array>
+     <technique_common><accessor source="#geo18-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo18-nrm">
+     <float_array id="geo18-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo18-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo18-vtx"><input semantic="POSITION" source="#geo18-pos"/></vertices>
+    <triangles count="12" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo18-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo18-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo19" name="ח. רחצה צפונית – דלת">
+   <mesh>
+    <source id="geo19-pos">
+     <float_array id="geo19-pos-a" count="72">3.97 14.64 0 4.94 14.64 0 4.94 14.74 0 3.97 14.74 0 3.97 14.64 2.7 4.94 14.64 2.7 4.94 14.74 2.7 3.97 14.74 2.7 4.94 14.64 2.1 5.68 14.64 2.1 5.68 14.74 2.1 4.94 14.74 2.1 4.94 14.64 2.7 5.68 14.64 2.7 5.68 14.74 2.7 4.94 14.74 2.7 5.68 14.64 0 7.05 14.64 0 7.05 14.74 0 5.68 14.74 0 5.68 14.64 2.7 7.05 14.64 2.7 7.05 14.74 2.7 5.68 14.74 2.7</float_array>
+     <technique_common><accessor source="#geo19-pos-a" count="24" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo19-nrm">
+     <float_array id="geo19-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo19-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo19-vtx"><input semantic="POSITION" source="#geo19-pos"/></vertices>
+    <triangles count="36" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo19-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo19-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo20" name="מחסן – דלת">
+   <mesh>
+    <source id="geo20-pos">
+     <float_array id="geo20-pos-a" count="72">7.05 14.3 0 7.14 14.3 0 7.14 14.74 0 7.05 14.74 0 7.05 14.3 2.7 7.14 14.3 2.7 7.14 14.74 2.7 7.05 14.74 2.7 7.05 13.54 2.1 7.14 13.54 2.1 7.14 14.3 2.1 7.05 14.3 2.1 7.05 13.54 2.7 7.14 13.54 2.7 7.14 14.3 2.7 7.05 14.3 2.7 7.05 11.56 0 7.14 11.56 0 7.14 13.54 0 7.05 13.54 0 7.05 11.56 2.7 7.14 11.56 2.7 7.14 13.54 2.7 7.05 13.54 2.7</float_array>
+     <technique_common><accessor source="#geo20-pos-a" count="24" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo20-nrm">
+     <float_array id="geo20-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo20-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo20-vtx"><input semantic="POSITION" source="#geo20-pos"/></vertices>
+    <triangles count="36" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo20-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo20-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo21" name="קיר המסדרון">
+   <mesh>
+    <source id="geo21-pos">
+     <float_array id="geo21-pos-a" count="216">5.77 14.37 0 5.87 14.37 0 5.87 14.64 0 5.77 14.64 0 5.77 14.37 2.7 5.87 14.37 2.7 5.87 14.64 2.7 5.77 14.64 2.7 5.77 13.61 2.1 5.87 13.61 2.1 5.87 14.37 2.1 5.77 14.37 2.1 5.77 13.61 2.7 5.87 13.61 2.7 5.87 14.37 2.7 5.77 14.37 2.7 5.77 13.17 0 5.87 13.17 0 5.87 13.61 0 5.77 13.61 0 5.77 13.17 2.7 5.87 13.17 2.7 5.87 13.61 2.7 5.77 13.61 2.7 5.77 12.37 2.1 5.87 12.37 2.1 5.87 13.17 2.1 5.77 13.17 2.1 5.77 12.37 2.7 5.87 12.37 2.7 5.87 13.17 2.7 5.77 13.17 2.7 5.77 9.8 0 5.87 9.8 0 5.87 12.37 0 5.77 12.37 0 5.77 9.8 2.7 5.87 9.8 2.7 5.87 12.37 2.7 5.77 12.37 2.7 5.77 8.86 2.1 5.87 8.86 2.1 5.87 9.8 2.1 5.77 9.8 2.1 5.77 8.86 2.7 5.87 8.86 2.7 5.87 9.8 2.7 5.77 9.8 2.7 5.77 7.92 0 5.87 7.92 0 5.87 8.86 0 5.77 8.86 0 5.77 7.92 2.7 5.87 7.92 2.7 5.87 8.86 2.7 5.77 8.86 2.7 5.77 7.16 2.1 5.87 7.16 2.1 5.87 7.92 2.1 5.77 7.92 2.1 5.77 7.16 2.7 5.87 7.16 2.7 5.87 7.92 2.7 5.77 7.92 2.7 5.77 5.31 0 5.87 5.31 0 5.87 7.16 0 5.77 7.16 0 5.77 5.31 2.7 5.87 5.31 2.7 5.87 7.16 2.7 5.77 7.16 2.7</float_array>
+     <technique_common><accessor source="#geo21-pos-a" count="72" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo21-nrm">
+     <float_array id="geo21-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo21-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo21-vtx"><input semantic="POSITION" source="#geo21-pos"/></vertices>
+    <triangles count="108" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo21-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo21-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5 24 0 27 0 26 0 24 0 26 0 25 0 28 1 29 1 30 1 28 1 30 1 31 1 24 2 25 2 29 2 24 2 29 2 28 2 25 3 26 3 30 3 25 3 30 3 29 3 26 4 27 4 31 4 26 4 31 4 30 4 27 5 24 5 28 5 27 5 28 5 31 5 32 0 35 0 34 0 32 0 34 0 33 0 36 1 37 1 38 1 36 1 38 1 39 1 32 2 33 2 37 2 32 2 37 2 36 2 33 3 34 3 38 3 33 3 38 3 37 3 34 4 35 4 39 4 34 4 39 4 38 4 35 5 32 5 36 5 35 5 36 5 39 5 40 0 43 0 42 0 40 0 42 0 41 0 44 1 45 1 46 1 44 1 46 1 47 1 40 2 41 2 45 2 40 2 45 2 44 2 41 3 42 3 46 3 41 3 46 3 45 3 42 4 43 4 47 4 42 4 47 4 46 4 43 5 40 5 44 5 43 5 44 5 47 5 48 0 51 0 50 0 48 0 50 0 49 0 52 1 53 1 54 1 52 1 54 1 55 1 48 2 49 2 53 2 48 2 53 2 52 2 49 3 50 3 54 3 49 3 54 3 53 3 50 4 51 4 55 4 50 4 55 4 54 4 51 5 48 5 52 5 51 5 52 5 55 5 56 0 59 0 58 0 56 0 58 0 57 0 60 1 61 1 62 1 60 1 62 1 63 1 56 2 57 2 61 2 56 2 61 2 60 2 57 3 58 3 62 3 57 3 62 3 61 3 58 4 59 4 63 4 58 4 63 4 62 4 59 5 56 5 60 5 59 5 60 5 63 5 64 0 67 0 66 0 64 0 66 0 65 0 68 1 69 1 70 1 68 1 70 1 71 1 64 2 65 2 69 2 64 2 69 2 68 2 65 3 66 3 70 3 65 3 70 3 69 3 66 4 67 4 71 4 66 4 71 4 70 4 67 5 64 5 68 5 67 5 68 5 71 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo22" name="ח. שינה 2 – צפון">
+   <mesh>
+    <source id="geo22-pos">
+     <float_array id="geo22-pos-a" count="24">3.97 13.24 0 5.77 13.24 0 5.77 13.34 0 3.97 13.34 0 3.97 13.24 2.7 5.77 13.24 2.7 5.77 13.34 2.7 3.97 13.34 2.7</float_array>
+     <technique_common><accessor source="#geo22-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo22-nrm">
+     <float_array id="geo22-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo22-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo22-vtx"><input semantic="POSITION" source="#geo22-pos"/></vertices>
+    <triangles count="12" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo22-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo22-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo23" name="שירותים – צפון">
+   <mesh>
+    <source id="geo23-pos">
+     <float_array id="geo23-pos-a" count="24">7.14 13.24 0 9.12 13.24 0 9.12 13.34 0 7.14 13.34 0 7.14 13.24 2.7 9.12 13.24 2.7 9.12 13.34 2.7 7.14 13.34 2.7</float_array>
+     <technique_common><accessor source="#geo23-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo23-nrm">
+     <float_array id="geo23-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo23-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo23-vtx"><input semantic="POSITION" source="#geo23-pos"/></vertices>
+    <triangles count="12" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo23-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo23-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo24" name="אסלה – דלת">
+   <mesh>
+    <source id="geo24-pos">
+     <float_array id="geo24-pos-a" count="72">8.12 12.46 0 8.22 12.46 0 8.22 13.24 0 8.12 13.24 0 8.12 12.46 2.7 8.22 12.46 2.7 8.22 13.24 2.7 8.12 13.24 2.7 8.12 11.68 2.1 8.22 11.68 2.1 8.22 12.46 2.1 8.12 12.46 2.1 8.12 11.68 2.7 8.22 11.68 2.7 8.22 12.46 2.7 8.12 12.46 2.7 8.12 11.61 0 8.22 11.61 0 8.22 11.68 0 8.12 11.68 0 8.12 11.61 2.7 8.22 11.61 2.7 8.22 11.68 2.7 8.12 11.68 2.7</float_array>
+     <technique_common><accessor source="#geo24-pos-a" count="24" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo24-nrm">
+     <float_array id="geo24-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo24-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo24-vtx"><input semantic="POSITION" source="#geo24-pos"/></vertices>
+    <triangles count="36" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo24-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo24-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo25" name="אסלה – דרום">
+   <mesh>
+    <source id="geo25-pos">
+     <float_array id="geo25-pos-a" count="24">8.12 11.51 0 9.12 11.51 0 9.12 11.61 0 8.12 11.61 0 8.12 11.51 2.7 9.12 11.51 2.7 9.12 11.61 2.7 8.12 11.61 2.7</float_array>
+     <technique_common><accessor source="#geo25-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo25-nrm">
+     <float_array id="geo25-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo25-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo25-vtx"><input semantic="POSITION" source="#geo25-pos"/></vertices>
+    <triangles count="12" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo25-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo25-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo26" name="סלון – מחיצה צפונית">
+   <mesh>
+    <source id="geo26-pos">
+     <float_array id="geo26-pos-a" count="24">9.19 11.51 0 11.59 11.51 0 11.59 11.58 0 9.19 11.58 0 9.19 11.51 2.7 11.59 11.51 2.7 11.59 11.58 2.7 9.19 11.58 2.7</float_array>
+     <technique_common><accessor source="#geo26-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo26-nrm">
+     <float_array id="geo26-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo26-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo26-vtx"><input semantic="POSITION" source="#geo26-pos"/></vertices>
+    <triangles count="12" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo26-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo26-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo27" name="ח. שינה 2 – דרום">
+   <mesh>
+    <source id="geo27-pos">
+     <float_array id="geo27-pos-a" count="24">2.22 10.39 0 5.77 10.39 0 5.77 10.49 0 2.22 10.49 0 2.22 10.39 2.7 5.77 10.39 2.7 5.77 10.49 2.7 2.22 10.49 2.7</float_array>
+     <technique_common><accessor source="#geo27-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo27-nrm">
+     <float_array id="geo27-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo27-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo27-vtx"><input semantic="POSITION" source="#geo27-pos"/></vertices>
+    <triangles count="12" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo27-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo27-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo28" name="מסדרון – מזרח">
+   <mesh>
+    <source id="geo28-pos">
+     <float_array id="geo28-pos-a" count="24">7.03 1.91 0 7.13 1.91 0 7.13 10.49 0 7.03 10.49 0 7.03 1.91 2.7 7.13 1.91 2.7 7.13 10.49 2.7 7.03 10.49 2.7</float_array>
+     <technique_common><accessor source="#geo28-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo28-nrm">
+     <float_array id="geo28-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo28-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo28-vtx"><input semantic="POSITION" source="#geo28-pos"/></vertices>
+    <triangles count="12" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo28-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo28-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo29" name="מ. שרות ← ח. רחצה">
+   <mesh>
+    <source id="geo29-pos">
+     <float_array id="geo29-pos-a" count="72">4.02 9.69 0 4.12 9.69 0 4.12 10.39 0 4.02 10.39 0 4.02 9.69 2.7 4.12 9.69 2.7 4.12 10.39 2.7 4.02 10.39 2.7 4.02 8.99 2.1 4.12 8.99 2.1 4.12 9.69 2.1 4.02 9.69 2.1 4.02 8.99 2.7 4.12 8.99 2.7 4.12 9.69 2.7 4.02 9.69 2.7 4.02 8.11 0 4.12 8.11 0 4.12 8.99 0 4.02 8.99 0 4.02 8.11 2.7 4.12 8.11 2.7 4.12 8.99 2.7 4.02 8.99 2.7</float_array>
+     <technique_common><accessor source="#geo29-pos-a" count="24" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo29-nrm">
+     <float_array id="geo29-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo29-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo29-vtx"><input semantic="POSITION" source="#geo29-pos"/></vertices>
+    <triangles count="36" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo29-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo29-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo30" name="ח. רחצה / מ. שרות – דרום">
+   <mesh>
+    <source id="geo30-pos">
+     <float_array id="geo30-pos-a" count="24">2.22 8.01 0 5.77 8.01 0 5.77 8.11 0 2.22 8.11 0 2.22 8.01 2.7 5.77 8.01 2.7 5.77 8.11 2.7 2.22 8.11 2.7</float_array>
+     <technique_common><accessor source="#geo30-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo30-nrm">
+     <float_array id="geo30-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo30-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo30-vtx"><input semantic="POSITION" source="#geo30-pos"/></vertices>
+    <triangles count="12" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo30-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo30-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo31" name="מטבח – קטע קיר">
+   <mesh>
+    <source id="geo31-pos">
+     <float_array id="geo31-pos-a" count="24">7.13 6.36 0 7.83 6.36 0 7.83 6.46 0 7.13 6.46 0 7.13 6.36 2.7 7.83 6.36 2.7 7.83 6.46 2.7 7.13 6.46 2.7</float_array>
+     <technique_common><accessor source="#geo31-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo31-nrm">
+     <float_array id="geo31-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo31-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo31-vtx"><input semantic="POSITION" source="#geo31-pos"/></vertices>
+    <triangles count="12" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo31-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo31-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo32" name="ח. שינה 4 – דלת">
+   <mesh>
+    <source id="geo32-pos">
+     <float_array id="geo32-pos-a" count="72">4.2 5.21 0 6.2 5.21 0 6.2 5.31 0 4.2 5.31 0 4.2 5.21 2.7 6.2 5.21 2.7 6.2 5.31 2.7 4.2 5.31 2.7 6.2 5.21 2.1 6.97 5.21 2.1 6.97 5.31 2.1 6.2 5.31 2.1 6.2 5.21 2.7 6.97 5.21 2.7 6.97 5.31 2.7 6.2 5.31 2.7 6.97 5.21 0 7.03 5.21 0 7.03 5.31 0 6.97 5.31 0 6.97 5.21 2.7 7.03 5.21 2.7 7.03 5.31 2.7 6.97 5.31 2.7</float_array>
+     <technique_common><accessor source="#geo32-pos-a" count="24" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo32-nrm">
+     <float_array id="geo32-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo32-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo32-vtx"><input semantic="POSITION" source="#geo32-pos"/></vertices>
+    <triangles count="36" material="mat1-sym">
+     <input semantic="VERTEX" source="#geo32-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo32-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo33" name="מעקה מרפסת 2 – מערב">
+   <mesh>
+    <source id="geo33-pos">
+     <float_array id="geo33-pos-a" count="24">0 6.43 0 0.19 6.43 0 0.19 13.17 0 0 13.17 0 0 6.43 1.1 0.19 6.43 1.1 0.19 13.17 1.1 0 13.17 1.1</float_array>
+     <technique_common><accessor source="#geo33-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo33-nrm">
+     <float_array id="geo33-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo33-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo33-vtx"><input semantic="POSITION" source="#geo33-pos"/></vertices>
+    <triangles count="12" material="mat2-sym">
+     <input semantic="VERTEX" source="#geo33-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo33-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo34" name="מעקה מרפסת 2 – דרום">
+   <mesh>
+    <source id="geo34-pos">
+     <float_array id="geo34-pos-a" count="24">0 6.43 0 1.89 6.43 0 1.89 6.53 0 0 6.53 0 0 6.43 1.1 1.89 6.43 1.1 1.89 6.53 1.1 0 6.53 1.1</float_array>
+     <technique_common><accessor source="#geo34-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo34-nrm">
+     <float_array id="geo34-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo34-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo34-vtx"><input semantic="POSITION" source="#geo34-pos"/></vertices>
+    <triangles count="12" material="mat2-sym">
+     <input semantic="VERTEX" source="#geo34-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo34-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo35" name="מעקה מרפסת 1 – מערב">
+   <mesh>
+    <source id="geo35-pos">
+     <float_array id="geo35-pos-a" count="24">2.06 0 0 2.16 0 0 2.16 4.98 0 2.06 4.98 0 2.06 0 1.1 2.16 0 1.1 2.16 4.98 1.1 2.06 4.98 1.1</float_array>
+     <technique_common><accessor source="#geo35-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo35-nrm">
+     <float_array id="geo35-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo35-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo35-vtx"><input semantic="POSITION" source="#geo35-pos"/></vertices>
+    <triangles count="12" material="mat2-sym">
+     <input semantic="VERTEX" source="#geo35-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo35-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo36" name="מעקה מרפסת 1 – דרום">
+   <mesh>
+    <source id="geo36-pos">
+     <float_array id="geo36-pos-a" count="24">2.16 0 0 12.92 0 0 12.92 0.1 0 2.16 0.1 0 2.16 0 1.1 12.92 0 1.1 12.92 0.1 1.1 2.16 0.1 1.1</float_array>
+     <technique_common><accessor source="#geo36-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo36-nrm">
+     <float_array id="geo36-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo36-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo36-vtx"><input semantic="POSITION" source="#geo36-pos"/></vertices>
+    <triangles count="12" material="mat2-sym">
+     <input semantic="VERTEX" source="#geo36-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo36-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo37" name="מעקה מרפסת 1 – מזרח">
+   <mesh>
+    <source id="geo37-pos">
+     <float_array id="geo37-pos-a" count="24">12.92 0 0 13.04 0 0 13.04 5.31 0 12.92 5.31 0 12.92 0 1.1 13.04 0 1.1 13.04 5.31 1.1 12.92 5.31 1.1</float_array>
+     <technique_common><accessor source="#geo37-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo37-nrm">
+     <float_array id="geo37-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo37-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo37-vtx"><input semantic="POSITION" source="#geo37-pos"/></vertices>
+    <triangles count="12" material="mat2-sym">
+     <input semantic="VERTEX" source="#geo37-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo37-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo38" name="זכוכית">
+   <mesh>
+    <source id="geo38-pos">
+     <float_array id="geo38-pos-a" count="168">0.49 13.37 1 1.49 13.37 1 1.49 13.39 1 0.49 13.39 1 0.49 13.37 2 1.49 13.37 2 1.49 13.39 2 0.49 13.39 2 2.045 11.65 0 2.065 11.65 0 2.065 12.55 0 2.045 12.55 0 2.045 11.65 2.3 2.065 11.65 2.3 2.065 12.55 2.3 2.045 12.55 2.3 2.045 9.08 0.9 2.065 9.08 0.9 2.065 9.94 0.9 2.045 9.94 0.9 2.045 9.08 2.2 2.065 9.08 2.2 2.065 9.94 2.2 2.045 9.94 2.2 2.46 5.135 0.9 3.66 5.135 0.9 3.66 5.155 0.9 2.46 5.155 0.9 2.46 5.135 2.2 3.66 5.135 2.2 3.66 5.155 2.2 2.46 5.155 2.2 10.45 5.135 0 12.66 5.135 0 12.66 5.155 0 10.45 5.155 0 10.45 5.135 2.3 12.66 5.135 2.3 12.66 5.155 2.3 10.45 5.155 2.3 4.35 1.735 0.9 5.54 1.735 0.9 5.54 1.755 0.9 4.35 1.755 0.9 4.35 1.735 2.2 5.54 1.735 2.2 5.54 1.755 2.2 4.35 1.755 2.2 8.02 1.735 0.9 9.22 1.735 0.9 9.22 1.755 0.9 8.02 1.755 0.9 8.02 1.735 2.2 9.22 1.735 2.2 9.22 1.755 2.2 8.02 1.755 2.2</float_array>
+     <technique_common><accessor source="#geo38-pos-a" count="56" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo38-nrm">
+     <float_array id="geo38-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo38-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo38-vtx"><input semantic="POSITION" source="#geo38-pos"/></vertices>
+    <triangles count="84" material="mat4-sym">
+     <input semantic="VERTEX" source="#geo38-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo38-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5 24 0 27 0 26 0 24 0 26 0 25 0 28 1 29 1 30 1 28 1 30 1 31 1 24 2 25 2 29 2 24 2 29 2 28 2 25 3 26 3 30 3 25 3 30 3 29 3 26 4 27 4 31 4 26 4 31 4 30 4 27 5 24 5 28 5 27 5 28 5 31 5 32 0 35 0 34 0 32 0 34 0 33 0 36 1 37 1 38 1 36 1 38 1 39 1 32 2 33 2 37 2 32 2 37 2 36 2 33 3 34 3 38 3 33 3 38 3 37 3 34 4 35 4 39 4 34 4 39 4 38 4 35 5 32 5 36 5 35 5 36 5 39 5 40 0 43 0 42 0 40 0 42 0 41 0 44 1 45 1 46 1 44 1 46 1 47 1 40 2 41 2 45 2 40 2 45 2 44 2 41 3 42 3 46 3 41 3 46 3 45 3 42 4 43 4 47 4 42 4 47 4 46 4 43 5 40 5 44 5 43 5 44 5 47 5 48 0 51 0 50 0 48 0 50 0 49 0 52 1 53 1 54 1 52 1 54 1 55 1 48 2 49 2 53 2 48 2 53 2 52 2 49 3 50 3 54 3 49 3 54 3 53 3 50 4 51 4 55 4 50 4 55 4 54 4 51 5 48 5 52 5 51 5 52 5 55 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo39" name="01 · ח. שינה / ממ”ד · 356×274">
+   <mesh>
+    <source id="geo39-pos">
+     <float_array id="geo39-pos-a" count="24">0.16 13.59 0 3.77 13.59 0 3.77 16.38 0 0.16 16.38 0 0.16 13.59 0.02 3.77 13.59 0.02 3.77 16.38 0.02 0.16 16.38 0.02</float_array>
+     <technique_common><accessor source="#geo39-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo39-nrm">
+     <float_array id="geo39-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo39-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo39-vtx"><input semantic="POSITION" source="#geo39-pos"/></vertices>
+    <triangles count="12" material="mat5-sym">
+     <input semantic="VERTEX" source="#geo39-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo39-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo40" name="02 · ח. רחצה · 176×161">
+   <mesh>
+    <source id="geo40-pos">
+     <float_array id="geo40-pos-a" count="24">3.97 14.74 0 5.77 14.74 0 5.77 16.4 0 3.97 16.4 0 3.97 14.74 0.02 5.77 14.74 0.02 5.77 16.4 0.02 3.97 16.4 0.02</float_array>
+     <technique_common><accessor source="#geo40-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo40-nrm">
+     <float_array id="geo40-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo40-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo40-vtx"><input semantic="POSITION" source="#geo40-pos"/></vertices>
+    <triangles count="12" material="mat6-sym">
+     <input semantic="VERTEX" source="#geo40-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo40-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo41" name="03 · מחסן דירתי · 327×301">
+   <mesh>
+    <source id="geo41-pos">
+     <float_array id="geo41-pos-a" count="48">5.87 14.64 0 7.14 14.64 0 7.14 16.4 0 5.87 16.4 0 5.87 14.64 0.02 7.14 14.64 0.02 7.14 16.4 0.02 5.87 16.4 0.02 7.14 13.34 0 9.12 13.34 0 9.12 16.4 0 7.14 16.4 0 7.14 13.34 0.02 9.12 13.34 0.02 9.12 16.4 0.02 7.14 16.4 0.02</float_array>
+     <technique_common><accessor source="#geo41-pos-a" count="16" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo41-nrm">
+     <float_array id="geo41-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo41-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo41-vtx"><input semantic="POSITION" source="#geo41-pos"/></vertices>
+    <triangles count="24" material="mat7-sym">
+     <input semantic="VERTEX" source="#geo41-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo41-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo42" name="04 · מבואה">
+   <mesh>
+    <source id="geo42-pos">
+     <float_array id="geo42-pos-a" count="24">3.97 13.34 0 7.05 13.34 0 7.05 14.64 0 3.97 14.64 0 3.97 13.34 0.02 7.05 13.34 0.02 7.05 14.64 0.02 3.97 14.64 0.02</float_array>
+     <technique_common><accessor source="#geo42-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo42-nrm">
+     <float_array id="geo42-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo42-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo42-vtx"><input semantic="POSITION" source="#geo42-pos"/></vertices>
+    <triangles count="12" material="mat8-sym">
+     <input semantic="VERTEX" source="#geo42-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo42-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo43" name="05 · ח. שינה 2 · 350×270">
+   <mesh>
+    <source id="geo43-pos">
+     <float_array id="geo43-pos-a" count="24">2.22 10.49 0 5.77 10.49 0 5.77 13.24 0 2.22 13.24 0 2.22 10.49 0.02 5.77 10.49 0.02 5.77 13.24 0.02 2.22 13.24 0.02</float_array>
+     <technique_common><accessor source="#geo43-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo43-nrm">
+     <float_array id="geo43-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo43-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo43-vtx"><input semantic="POSITION" source="#geo43-pos"/></vertices>
+    <triangles count="12" material="mat9-sym">
+     <input semantic="VERTEX" source="#geo43-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo43-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo44" name="06 · מסדרון">
+   <mesh>
+    <source id="geo44-pos">
+     <float_array id="geo44-pos-a" count="24">5.87 5.31 0 7.03 5.31 0 7.03 13.24 0 5.87 13.24 0 5.87 5.31 0.02 7.03 5.31 0.02 7.03 13.24 0.02 5.87 13.24 0.02</float_array>
+     <technique_common><accessor source="#geo44-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo44-nrm">
+     <float_array id="geo44-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo44-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo44-vtx"><input semantic="POSITION" source="#geo44-pos"/></vertices>
+    <triangles count="12" material="mat10-sym">
+     <input semantic="VERTEX" source="#geo44-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo44-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo45" name="07 · שירותים · 87×158">
+   <mesh>
+    <source id="geo45-pos">
+     <float_array id="geo45-pos-a" count="48">7.14 11.57 0 8.12 11.57 0 8.12 13.24 0 7.14 13.24 0 7.14 11.57 0.02 8.12 11.57 0.02 8.12 13.24 0.02 7.14 13.24 0.02 8.22 11.61 0 9.12 11.61 0 9.12 13.24 0 8.22 13.24 0 8.22 11.61 0.02 9.12 11.61 0.02 9.12 13.24 0.02 8.22 13.24 0.02</float_array>
+     <technique_common><accessor source="#geo45-pos-a" count="16" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo45-nrm">
+     <float_array id="geo45-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo45-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo45-vtx"><input semantic="POSITION" source="#geo45-pos"/></vertices>
+    <triangles count="24" material="mat11-sym">
+     <input semantic="VERTEX" source="#geo45-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo45-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo46" name="08 · מ. שרות · 175×224">
+   <mesh>
+    <source id="geo46-pos">
+     <float_array id="geo46-pos-a" count="24">2.22 8.11 0 4.02 8.11 0 4.02 10.39 0 2.22 10.39 0 2.22 8.11 0.02 4.02 8.11 0.02 4.02 10.39 0.02 2.22 10.39 0.02</float_array>
+     <technique_common><accessor source="#geo46-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo46-nrm">
+     <float_array id="geo46-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo46-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo46-vtx"><input semantic="POSITION" source="#geo46-pos"/></vertices>
+    <triangles count="12" material="mat12-sym">
+     <input semantic="VERTEX" source="#geo46-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo46-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo47" name="09 · ח. רחצה ראשית · 160×224">
+   <mesh>
+    <source id="geo47-pos">
+     <float_array id="geo47-pos-a" count="24">4.12 8.11 0 5.77 8.11 0 5.77 10.39 0 4.12 10.39 0 4.12 8.11 0.02 5.77 8.11 0.02 5.77 10.39 0.02 4.12 10.39 0.02</float_array>
+     <technique_common><accessor source="#geo47-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo47-nrm">
+     <float_array id="geo47-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo47-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo47-vtx"><input semantic="POSITION" source="#geo47-pos"/></vertices>
+    <triangles count="12" material="mat13-sym">
+     <input semantic="VERTEX" source="#geo47-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo47-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo48" name="10 · ח. שינה 3 · 350×265">
+   <mesh>
+    <source id="geo48-pos">
+     <float_array id="geo48-pos-a" count="24">2.22 5.31 0 5.77 5.31 0 5.77 8.01 0 2.22 8.01 0 2.22 5.31 0.02 5.77 5.31 0.02 5.77 8.01 0.02 2.22 8.01 0.02</float_array>
+     <technique_common><accessor source="#geo48-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo48-nrm">
+     <float_array id="geo48-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo48-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo48-vtx"><input semantic="POSITION" source="#geo48-pos"/></vertices>
+    <triangles count="12" material="mat14-sym">
+     <input semantic="VERTEX" source="#geo48-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo48-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo49" name="11 · ח. שינה 4 · 279×325">
+   <mesh>
+    <source id="geo49-pos">
+     <float_array id="geo49-pos-a" count="24">4.2 1.91 0 7.03 1.91 0 7.03 5.21 0 4.2 5.21 0 4.2 1.91 0.02 7.03 1.91 0.02 7.03 5.21 0.02 4.2 5.21 0.02</float_array>
+     <technique_common><accessor source="#geo49-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo49-nrm">
+     <float_array id="geo49-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo49-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo49-vtx"><input semantic="POSITION" source="#geo49-pos"/></vertices>
+    <triangles count="12" material="mat15-sym">
+     <input semantic="VERTEX" source="#geo49-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo49-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo50" name="12 · מטבח · 271×450">
+   <mesh>
+    <source id="geo50-pos">
+     <float_array id="geo50-pos-a" count="24">7.13 1.91 0 9.9 1.91 0 9.9 6.36 0 7.13 6.36 0 7.13 1.91 0.02 9.9 1.91 0.02 9.9 6.36 0.02 7.13 6.36 0.02</float_array>
+     <technique_common><accessor source="#geo50-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo50-nrm">
+     <float_array id="geo50-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo50-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo50-vtx"><input semantic="POSITION" source="#geo50-pos"/></vertices>
+    <triangles count="12" material="mat16-sym">
+     <input semantic="VERTEX" source="#geo50-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo50-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo51" name="13 · סלון · 436/576 × 500/427">
+   <mesh>
+    <source id="geo51-pos">
+     <float_array id="geo51-pos-a" count="72">7.13 9.68 0 11.54 9.68 0 11.54 11.51 0 7.13 11.51 0 7.13 9.68 0.02 11.54 9.68 0.02 11.54 11.51 0.02 7.13 11.51 0.02 7.13 6.36 0 9.9 6.36 0 9.9 9.68 0 7.13 9.68 0 7.13 6.36 0.02 9.9 6.36 0.02 9.9 9.68 0.02 7.13 9.68 0.02 9.9 5.31 0 12.92 5.31 0 12.92 9.68 0 9.9 9.68 0 9.9 5.31 0.02 12.92 5.31 0.02 12.92 9.68 0.02 9.9 9.68 0.02</float_array>
+     <technique_common><accessor source="#geo51-pos-a" count="24" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo51-nrm">
+     <float_array id="geo51-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo51-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo51-vtx"><input semantic="POSITION" source="#geo51-pos"/></vertices>
+    <triangles count="36" material="mat17-sym">
+     <input semantic="VERTEX" source="#geo51-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo51-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo52" name="14 · מרפסת 1 · 37.04 מ”ר">
+   <mesh>
+    <source id="geo52-pos">
+     <float_array id="geo52-pos-a" count="72">2.16 0 0 3.87 0 0 3.87 4.98 0 2.16 4.98 0 2.16 0 0.02 3.87 0 0.02 3.87 4.98 0.02 2.16 4.98 0.02 10.23 0 0 12.92 0 0 12.92 4.98 0 10.23 4.98 0 10.23 0 0.02 12.92 0 0.02 12.92 4.98 0.02 10.23 4.98 0.02 3.87 0 0 10.23 0 0 10.23 1.58 0 3.87 1.58 0 3.87 0 0.02 10.23 0 0.02 10.23 1.58 0.02 3.87 1.58 0.02</float_array>
+     <technique_common><accessor source="#geo52-pos-a" count="24" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo52-nrm">
+     <float_array id="geo52-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo52-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo52-vtx"><input semantic="POSITION" source="#geo52-pos"/></vertices>
+    <triangles count="36" material="mat18-sym">
+     <input semantic="VERTEX" source="#geo52-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo52-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5 8 0 11 0 10 0 8 0 10 0 9 0 12 1 13 1 14 1 12 1 14 1 15 1 8 2 9 2 13 2 8 2 13 2 12 2 9 3 10 3 14 3 9 3 14 3 13 3 10 4 11 4 15 4 10 4 15 4 14 4 11 5 8 5 12 5 11 5 12 5 15 5 16 0 19 0 18 0 16 0 18 0 17 0 20 1 21 1 22 1 20 1 22 1 23 1 16 2 17 2 21 2 16 2 21 2 20 2 17 3 18 3 22 3 17 3 22 3 21 3 18 4 19 4 23 4 18 4 23 4 22 4 19 5 16 5 20 5 19 5 20 5 23 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+  <geometry id="geo53" name="15 · מרפסת 2 · 10.74 מ”ר">
+   <mesh>
+    <source id="geo53-pos">
+     <float_array id="geo53-pos-a" count="24">0 6.43 0 1.89 6.43 0 1.89 13.17 0 0 13.17 0 0 6.43 0.02 1.89 6.43 0.02 1.89 13.17 0.02 0 13.17 0.02</float_array>
+     <technique_common><accessor source="#geo53-pos-a" count="8" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="geo53-nrm">
+     <float_array id="geo53-nrm-a" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+     <technique_common><accessor source="#geo53-nrm-a" count="6" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <vertices id="geo53-vtx"><input semantic="POSITION" source="#geo53-pos"/></vertices>
+    <triangles count="12" material="mat19-sym">
+     <input semantic="VERTEX" source="#geo53-vtx" offset="0"/>
+     <input semantic="NORMAL" source="#geo53-nrm" offset="1"/>
+     <p>0 0 3 0 2 0 0 0 2 0 1 0 4 1 5 1 6 1 4 1 6 1 7 1 0 2 1 2 5 2 0 2 5 2 4 2 1 3 2 3 6 3 1 3 6 3 5 3 2 4 3 4 7 4 2 4 7 4 6 4 3 5 0 5 4 5 3 5 4 5 7 5</p>
+    </triangles>
+   </mesh>
+  </geometry>
+ </library_geometries>
+ <library_visual_scenes>
+  <visual_scene id="scene" name="scene">
+   <node id="apt" name="דירה 11 · בניין 2 · מגרש 3002">
+    <node name="רצפה"><node id="geo0-n" name="רצפה"><instance_geometry url="#geo0"><bind_material><technique_common><instance_material symbol="mat3-sym" target="#mat3"/></technique_common></bind_material></instance_geometry></node></node><node name="קירות חוץ"><node id="geo1-n" name="ממ”ד – מערב"><instance_geometry url="#geo1"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo2-n" name="ממ”ד – צפון"><instance_geometry url="#geo2"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo3-n" name="ממ”ד – דלת"><instance_geometry url="#geo3"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo4-n" name="דופן צפונית"><instance_geometry url="#geo4"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo5-n" name="מחסן – מזרח"><instance_geometry url="#geo5"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo6-n" name="ממ”ד – חלון"><instance_geometry url="#geo6"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo7-n" name="ממ”ד – דרום"><instance_geometry url="#geo7"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo8-n" name="דופן מערבית"><instance_geometry url="#geo8"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo9-n" name="סלון – צפון"><instance_geometry url="#geo9"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo10-n" name="דלת כניסה"><instance_geometry url="#geo10"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo11-n" name="כניסה – צפון"><instance_geometry url="#geo11"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo12-n" name="סלון – מזרח"><instance_geometry url="#geo12"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo13-n" name="ח. שינה 3 – חלון"><instance_geometry url="#geo13"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo14-n" name="סלון – ויטרינה"><instance_geometry url="#geo14"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo15-n" name="ח. שינה 4 – מערב"><instance_geometry url="#geo15"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo16-n" name="מטבח – מזרח"><instance_geometry url="#geo16"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node><node id="geo17-n" name="דופן דרומית"><instance_geometry url="#geo17"><bind_material><technique_common><instance_material symbol="mat0-sym" target="#mat0"/></technique_common></bind_material></instance_geometry></node></node><node name="מחיצות פנים"><node id="geo18-n" name="ח. רחצה צפונית – מזרח"><instance_geometry url="#geo18"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo19-n" name="ח. רחצה צפונית – דלת"><instance_geometry url="#geo19"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo20-n" name="מחסן – דלת"><instance_geometry url="#geo20"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo21-n" name="קיר המסדרון"><instance_geometry url="#geo21"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo22-n" name="ח. שינה 2 – צפון"><instance_geometry url="#geo22"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo23-n" name="שירותים – צפון"><instance_geometry url="#geo23"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo24-n" name="אסלה – דלת"><instance_geometry url="#geo24"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo25-n" name="אסלה – דרום"><instance_geometry url="#geo25"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo26-n" name="סלון – מחיצה צפונית"><instance_geometry url="#geo26"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo27-n" name="ח. שינה 2 – דרום"><instance_geometry url="#geo27"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo28-n" name="מסדרון – מזרח"><instance_geometry url="#geo28"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo29-n" name="מ. שרות ← ח. רחצה"><instance_geometry url="#geo29"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo30-n" name="ח. רחצה / מ. שרות – דרום"><instance_geometry url="#geo30"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo31-n" name="מטבח – קטע קיר"><instance_geometry url="#geo31"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node><node id="geo32-n" name="ח. שינה 4 – דלת"><instance_geometry url="#geo32"><bind_material><technique_common><instance_material symbol="mat1-sym" target="#mat1"/></technique_common></bind_material></instance_geometry></node></node><node name="מעקות מרפסת"><node id="geo33-n" name="מעקה מרפסת 2 – מערב"><instance_geometry url="#geo33"><bind_material><technique_common><instance_material symbol="mat2-sym" target="#mat2"/></technique_common></bind_material></instance_geometry></node><node id="geo34-n" name="מעקה מרפסת 2 – דרום"><instance_geometry url="#geo34"><bind_material><technique_common><instance_material symbol="mat2-sym" target="#mat2"/></technique_common></bind_material></instance_geometry></node><node id="geo35-n" name="מעקה מרפסת 1 – מערב"><instance_geometry url="#geo35"><bind_material><technique_common><instance_material symbol="mat2-sym" target="#mat2"/></technique_common></bind_material></instance_geometry></node><node id="geo36-n" name="מעקה מרפסת 1 – דרום"><instance_geometry url="#geo36"><bind_material><technique_common><instance_material symbol="mat2-sym" target="#mat2"/></technique_common></bind_material></instance_geometry></node><node id="geo37-n" name="מעקה מרפסת 1 – מזרח"><instance_geometry url="#geo37"><bind_material><technique_common><instance_material symbol="mat2-sym" target="#mat2"/></technique_common></bind_material></instance_geometry></node></node><node name="זכוכית"><node id="geo38-n" name="זכוכית"><instance_geometry url="#geo38"><bind_material><technique_common><instance_material symbol="mat4-sym" target="#mat4"/></technique_common></bind_material></instance_geometry></node></node><node name="חדרים"><node name="01 · ח. שינה / ממ”ד · 356×274"><node id="geo39-n" name="01 · ח. שינה / ממ”ד · 356×274"><instance_geometry url="#geo39"><bind_material><technique_common><instance_material symbol="mat5-sym" target="#mat5"/></technique_common></bind_material></instance_geometry></node></node><node name="02 · ח. רחצה · 176×161"><node id="geo40-n" name="02 · ח. רחצה · 176×161"><instance_geometry url="#geo40"><bind_material><technique_common><instance_material symbol="mat6-sym" target="#mat6"/></technique_common></bind_material></instance_geometry></node></node><node name="03 · מחסן דירתי · 327×301"><node id="geo41-n" name="03 · מחסן דירתי · 327×301"><instance_geometry url="#geo41"><bind_material><technique_common><instance_material symbol="mat7-sym" target="#mat7"/></technique_common></bind_material></instance_geometry></node></node><node name="04 · מבואה"><node id="geo42-n" name="04 · מבואה"><instance_geometry url="#geo42"><bind_material><technique_common><instance_material symbol="mat8-sym" target="#mat8"/></technique_common></bind_material></instance_geometry></node></node><node name="05 · ח. שינה 2 · 350×270"><node id="geo43-n" name="05 · ח. שינה 2 · 350×270"><instance_geometry url="#geo43"><bind_material><technique_common><instance_material symbol="mat9-sym" target="#mat9"/></technique_common></bind_material></instance_geometry></node></node><node name="06 · מסדרון"><node id="geo44-n" name="06 · מסדרון"><instance_geometry url="#geo44"><bind_material><technique_common><instance_material symbol="mat10-sym" target="#mat10"/></technique_common></bind_material></instance_geometry></node></node><node name="07 · שירותים · 87×158"><node id="geo45-n" name="07 · שירותים · 87×158"><instance_geometry url="#geo45"><bind_material><technique_common><instance_material symbol="mat11-sym" target="#mat11"/></technique_common></bind_material></instance_geometry></node></node><node name="08 · מ. שרות · 175×224"><node id="geo46-n" name="08 · מ. שרות · 175×224"><instance_geometry url="#geo46"><bind_material><technique_common><instance_material symbol="mat12-sym" target="#mat12"/></technique_common></bind_material></instance_geometry></node></node><node name="09 · ח. רחצה ראשית · 160×224"><node id="geo47-n" name="09 · ח. רחצה ראשית · 160×224"><instance_geometry url="#geo47"><bind_material><technique_common><instance_material symbol="mat13-sym" target="#mat13"/></technique_common></bind_material></instance_geometry></node></node><node name="10 · ח. שינה 3 · 350×265"><node id="geo48-n" name="10 · ח. שינה 3 · 350×265"><instance_geometry url="#geo48"><bind_material><technique_common><instance_material symbol="mat14-sym" target="#mat14"/></technique_common></bind_material></instance_geometry></node></node><node name="11 · ח. שינה 4 · 279×325"><node id="geo49-n" name="11 · ח. שינה 4 · 279×325"><instance_geometry url="#geo49"><bind_material><technique_common><instance_material symbol="mat15-sym" target="#mat15"/></technique_common></bind_material></instance_geometry></node></node><node name="12 · מטבח · 271×450"><node id="geo50-n" name="12 · מטבח · 271×450"><instance_geometry url="#geo50"><bind_material><technique_common><instance_material symbol="mat16-sym" target="#mat16"/></technique_common></bind_material></instance_geometry></node></node><node name="13 · סלון · 436/576 × 500/427"><node id="geo51-n" name="13 · סלון · 436/576 × 500/427"><instance_geometry url="#geo51"><bind_material><technique_common><instance_material symbol="mat17-sym" target="#mat17"/></technique_common></bind_material></instance_geometry></node></node><node name="14 · מרפסת 1 · 37.04 מ”ר"><node id="geo52-n" name="14 · מרפסת 1 · 37.04 מ”ר"><instance_geometry url="#geo52"><bind_material><technique_common><instance_material symbol="mat18-sym" target="#mat18"/></technique_common></bind_material></instance_geometry></node></node><node name="15 · מרפסת 2 · 10.74 מ”ר"><node id="geo53-n" name="15 · מרפסת 2 · 10.74 מ”ר"><instance_geometry url="#geo53"><bind_material><technique_common><instance_material symbol="mat19-sym" target="#mat19"/></technique_common></bind_material></instance_geometry></node></node></node>
+   </node>
+  </visual_scene>
+ </library_visual_scenes>
+ <scene><instance_visual_scene url="#scene"/></scene>
+</COLLADA>
